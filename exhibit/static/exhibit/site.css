@@ -274,7 +274,24 @@ input[type=file] { font: inherit; font-size: 14px; padding: 12px; background: va
 .board strong { font-weight: 500; }
 @media (max-width: 560px) { .names-grid { grid-template-columns: 1fr; } }
 
-.place-grid { display: grid; gap: 16px; }
-.place-grid > div { background: var(--paper-2); border-radius: var(--radius); padding: 20px 22px; }
-.place-grid h3 { margin-bottom: 8px; font-size: 18px; }
 .facts .btn { justify-content: center; }
+
+/* Sections with a photo beside them, alternating sides */
+.story section.with-photo { display: grid; grid-template-columns: 1fr 240px; gap: 28px; align-items: start; }
+.story section.with-photo.flip { grid-template-columns: 240px 1fr; }
+.story section.with-photo.flip > figure { order: -1; }
+.sec-fig { margin: 0; }
+.sec-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; cursor: zoom-in; background: var(--sage); }
+.sec-fig figcaption { font-size: 12px; }
+
+/* Places: photo cards in a row */
+.places-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.place { background: var(--paper-2); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.place .sec-fig img { border-radius: 0; aspect-ratio: 3 / 2; }
+.place .sec-fig figcaption { padding: 0 20px; }
+.place h3 { padding: 16px 20px 0; }
+.place > p { padding: 8px 20px 22px; color: var(--ink-soft); font-size: 15px; }
+@media (max-width: 900px) {
+  .story section.with-photo, .story section.with-photo.flip { grid-template-columns: 1fr; }
+  .story section.with-photo.flip > figure { order: 0; }
+}
