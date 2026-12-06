@@ -286,6 +286,8 @@ input[type=file] { font: inherit; font-size: 14px; padding: 12px; background: va
 
 /* Places: photo cards in a row */
 .places-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.places-grid.n2, .places-grid.n4 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 680px) { .places-grid.n2, .places-grid.n4 { grid-template-columns: 1fr; } }
 .place { background: var(--paper-2); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .place .sec-fig img { border-radius: 0; aspect-ratio: 3 / 2; }
 .place .sec-fig figcaption { padding: 0 20px; }
@@ -295,3 +297,7 @@ input[type=file] { font: inherit; font-size: 14px; padding: 12px; background: va
   .story section.with-photo, .story section.with-photo.flip { grid-template-columns: 1fr; }
   .story section.with-photo.flip > figure { order: 0; }
 }
+
+.link-btn { margin-top: 16px; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 15px; color: var(--teal-deep); text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 3px; cursor: pointer; }
+.link-btn:hover { color: var(--ink); }
+.link-btn:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 3px; }

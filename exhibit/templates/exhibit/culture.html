@@ -44,7 +44,7 @@
   {% if places %}
   <section class="section">
     <div class="section-head"><div><h2>{{ culture.places_title|default:"Places" }}</h2>{% if culture.places_intro %}<p>{{ culture.places_intro }}</p>{% endif %}</div></div>
-    <div class="places-grid">
+    <div class="places-grid n{{ places|length }}">
       {% for pl in places %}
       <article class="place reveal">
         {% if pl.photo %}{% include "exhibit/_figure.html" with p=pl.photo %}{% endif %}
@@ -87,7 +87,11 @@
 {% if culture.source_list %}
 <section class="section">
   <div class="section-head"><h2>Sources</h2></div>
-  <ol class="sources">{% for title, url in culture.source_list %}<li><a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a></li>{% endfor %}</ol>
+  <ol class="sources" id="sources-list">{% for title, url in culture.source_list %}<li{% if forloop.counter > 3 %} class="more-source" hidden{% endif %}><a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a></li>{% endfor %}</ol>
+  {% if culture.source_list|length > 3 %}<button type="button" class="link-btn" id="sources-toggle" aria-controls="sources-list" aria-expanded="false" data-more="Show all {{ culture.source_list|length }} sources" data-less="Show fewer sources">Show all {{ culture.source_list|length }} sources</button>
+  <script>
+  (function(){var b=document.getElementById('sources-toggle');if(!b)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('#sources-list .more-source').forEach(function(li){li.hidden=open;});b.setAttribute('aria-expanded',String(!open));b.textContent=open?b.dataset.more:b.dataset.less;});})();
+  </script>{% endif %}
 </section>
 {% endif %}
 
