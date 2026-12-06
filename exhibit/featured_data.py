@@ -239,7 +239,10 @@ FEATURED = [
             "varieties and sort them by colour, size, value and use, and the enset a household grows is a "
             "marker of its wealth.\n\n"
             "Disputes are traditionally settled by councils of elders who meet under the Yejoka tree and judge "
-            "by a customary law called Qicha."
+            "by a customary law called Qicha.\n\n"
+            "The Gurage round house, with its tall thatched roof, is one of the best known in Ethiopia. The walls "
+            "are built from eucalyptus, which resists termites, so a house can stand for more than fifty years, "
+            "and neighbours join in to build it."
         ),
         "sources": [
             ("Wondimu & Kebede (2022): Cultural, economic and symbolic value of the enset crop in Sebat-Bet Guraghe",
@@ -247,9 +250,11 @@ FEATURED = [
             ("Bitew, Sewenet & Fentahun (2021): Yejoka Qicha system of the Gurage people",
              "https://doi.org/10.18584/iipj.2021.12.3.10969"),
             ("Naming of ensete varieties in Gurage", "https://doi.org/10.1075/impact.48.02men"),
+            ("Montclair State University: Gurage house construction", "https://msuweb.montclair.edu/~lebelp/GurageHouseConstruction.pdf"),
         ],
         "photos": [
             ("Gurage women with Gurage attire.jpg", "Gurage women in traditional dress", "Unknown author", "CC0"),
+            ("Traditional gurage house.jpg", "A traditional Gurage round house", "Vicente Martínez Castilblanques", "CC0", "traditions"),
         ],
         "quiz": ("Elders of which people settle disputes under the Yejoka tree?",
                  "The Gurage customary law, Qicha, is applied by elders meeting under the Yejoka tree."),
