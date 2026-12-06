@@ -4,7 +4,8 @@ from django.db.models import Count, Prefetch, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import SubmissionForm
-from .models import Branch, Culture, CulturePhoto, LanguageFamily, MediaItem, QuizQuestion, Theme
+from . import quiz_data
+from .models import Branch, Culture, CulturePhoto, LanguageFamily, MediaItem, Theme
 
 
 def approved_media():
@@ -36,7 +37,7 @@ def home(request):
         "featured": featured,
         "hero": hero,
         "recent": approved_media().filter(image__gt="")[:6],
-        "quiz_count": QuizQuestion.objects.count(),
+        "quiz_count": len(quiz_data.QUESTIONS) + len(quiz_data.FLAG_REGIONS),
     })
 
 
@@ -65,23 +66,27 @@ def gallery(request):
     })
 
 
+def flag_url(file, width=480):
+    from urllib.parse import quote
+    return f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(file)}?width={width}"
+
+
 def quiz(request):
-    questions = list(QuizQuestion.objects.select_related("answer"))
-    names = [q.answer.display_name for q in questions]
-    data = []
-    for q in questions:
-        wrong = random.sample([n for n in names if n != q.answer.display_name], k=min(3, len(names) - 1))
-        options = wrong + [q.answer.display_name]
-        random.shuffle(options)
-        data.append({
-            "question": q.question,
-            "options": options,
-            "answer": q.answer.display_name,
-            "explanation": q.explanation,
-            "url": q.answer.get_absolute_url(),
+    urls = {c.name: c.get_absolute_url() for c in Culture.objects.filter(featured=True)}
+    bank = []
+    for i, q in enumerate(quiz_data.QUESTIONS):
+        bank.append({
+            "id": f"q{i}", "question": q["q"], "options": q["options"], "answer": q["answer"],
+            "explanation": q["why"], "url": urls.get(q.get("culture"), ""),
         })
-    random.shuffle(data)
-    return render(request, "exhibit/quiz.html", {"questions": data})
+    regions = [name for _, name in quiz_data.FLAG_REGIONS]
+    for i, (file, name) in enumerate(quiz_data.FLAG_REGIONS):
+        others = random.sample([r for r in regions if r != name], 3)
+        bank.append({
+            "id": f"f{i}", "question": "Whose flag is this?", "options": others + [name], "answer": name,
+            "explanation": f"This is the flag of {name}.", "url": "", "image": flag_url(file),
+        })
+    return render(request, "exhibit/quiz.html", {"bank": bank})
 
 
 def submit(request):
