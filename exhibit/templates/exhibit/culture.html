@@ -22,20 +22,12 @@
     <article>
       <p class="lead">{{ culture.summary }}</p>
       <div class="story">
-        {% if culture.traditions %}<section class="reveal"><h2>Ways of life</h2><p>{{ culture.traditions }}</p></section>{% endif %}
-        {% if culture.festivals %}<section class="reveal"><h2>Festivals and gatherings</h2><p>{{ culture.festivals }}</p></section>{% endif %}
-        {% if culture.music %}<section class="reveal"><h2>Music and dance</h2><p>{{ culture.music }}</p></section>{% endif %}
-        {% if culture.food %}<section class="reveal"><h2>Food and coffee</h2><p>{{ culture.food }}</p></section>{% endif %}
-        {% if culture.farming %}<section class="reveal"><h2>Farming and herding</h2><p>{{ culture.farming }}</p></section>{% endif %}
-        {% if culture.clothing %}<section class="reveal"><h2>Clothing and crafts</h2><p>{{ culture.clothing }}</p></section>{% endif %}
-        {% if culture.extra_sections %}
-        <section class="reveal places">
-          <h2>Places</h2>
-          <div class="place-grid">
-            {% for s in culture.extra_sections %}<div><h3>{{ s.title }}</h3><p>{{ s.body }}</p></div>{% endfor %}
-          </div>
+        {% for sec in sections %}
+        <section class="reveal{% if sec.photo %} with-photo{% if forloop.counter|divisibleby:2 %} flip{% endif %}{% endif %}">
+          <div><h2>{{ sec.title }}</h2><p>{{ sec.body }}</p></div>
+          {% if sec.photo %}{% include "exhibit/_figure.html" with p=sec.photo %}{% endif %}
         </section>
-        {% endif %}
+        {% endfor %}
       </div>
       {% if culture.narration %}<div style="margin-top:32px"><audio src="{{ culture.narration.url }}" controls preload="none"></audio></div>{% endif %}
     </article>
@@ -48,6 +40,21 @@
       <a class="btn" href="{% url 'exhibit:quiz' %}">Test yourself</a>
     </aside>
   </div>
+
+  {% if places %}
+  <section class="section">
+    <div class="section-head"><h2>Places</h2></div>
+    <div class="places-grid">
+      {% for pl in places %}
+      <article class="place reveal">
+        {% if pl.photo %}{% include "exhibit/_figure.html" with p=pl.photo %}{% endif %}
+        <h3>{{ pl.title }}</h3>
+        <p>{{ pl.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   {% if more_photos %}
   <section class="section">

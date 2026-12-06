@@ -41,13 +41,35 @@ def home(request):
     })
 
 
+SECTIONS = [
+    ("traditions", "Ways of life"),
+    ("festivals", "Festivals and gatherings"),
+    ("music", "Music and dance"),
+    ("food", "Food and coffee"),
+    ("farming", "Farming and herding"),
+    ("clothing", "Clothing and crafts"),
+]
+
+
 def culture_detail(request, slug):
     culture = get_object_or_404(Culture.objects.select_related("branch__family"), slug=slug)
     photos = list(culture.photos.all())
+    cover = culture.cover
+    by_section = {p.section: p for p in photos if p.section}
+    sections = [
+        {"title": title, "body": getattr(culture, field), "photo": by_section.get(field)}
+        for field, title in SECTIONS if getattr(culture, field)
+    ]
+    places = [
+        {"title": s["title"], "body": s["body"], "photo": by_section.get(s["title"])}
+        for s in culture.extra_sections
+    ]
     context = {
         "culture": culture,
-        "cover": photos[0] if photos else None,
-        "more_photos": photos[1:],
+        "cover": cover,
+        "sections": sections,
+        "places": places,
+        "more_photos": [p for p in photos if not p.section and p != cover],
         "media": approved_media().filter(culture=culture),
         "related": culture.branch.cultures.exclude(pk=culture.pk) if culture.branch else [],
     }
