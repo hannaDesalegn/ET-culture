@@ -1,30 +1,120 @@
 {% extends "exhibit/base.html" %}
 {% block title %}Quiz, Culture by Art{% endblock %}
 {% block content %}
-<div class="quiz" id="quiz">
-  <p class="soft" id="counter"></p>
-  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
-  <h2 id="q"></h2>
-  <div class="options" id="opts"></div>
-  <div class="feedback" id="fb" hidden></div>
-  <div class="row" id="row" hidden>
-    <span class="soft" id="score"></span>
-    <button class="btn" id="next" type="button">Next question</button>
-  </div>
+<div class="quiz">
+  <section id="setup">
+    <h1>Culture quiz</h1>
+    <p class="soft" style="margin-top:12px">Five random questions for each player, about the cultures on this site, Ethiopia in general and the flags of its regions. Play alone or take turns with friends.</p>
+    <form id="setup-form" class="setup">
+      <fieldset>
+        <legend class="sr">Number of players</legend>
+        <div class="seg" role="radiogroup" aria-label="Number of players">
+          {% for n in "1234" %}<label><input type="radio" name="players" value="{{ n }}"{% if forloop.first %} checked{% endif %}><span>{% if n == "1" %}Solo{% else %}{{ n }} players{% endif %}</span></label>{% endfor %}
+        </div>
+      </fieldset>
+      <div id="names" class="names-grid"></div>
+      <button class="btn" type="submit">Start</button>
+    </form>
+  </section>
+
+  <section id="play" hidden>
+    <div class="row top">
+      <p class="soft" id="counter"></p>
+      <p class="turn" id="turn"></p>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <img id="flag" class="flag" alt="" hidden>
+    <h2 id="q"></h2>
+    <div class="options" id="opts"></div>
+    <div class="feedback" id="fb" hidden></div>
+    <div class="row" id="row" hidden>
+      <span class="soft" id="score"></span>
+      <button class="btn" id="next" type="button">Next</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="result"></h1>
+    <ol class="board" id="board"></ol>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn" id="again" type="button">Play again</button>
+      <button class="btn ghost" id="change" type="button">Change players</button>
+    </div>
+  </section>
 </div>
-{{ questions|json_script:"quiz-data" }}
+{{ bank|json_script:"quiz-bank" }}
 {% endblock %}
 {% block scripts %}
 <script>
 (() => {
-  const Q = JSON.parse(document.getElementById('quiz-data').textContent);
-  let i = 0, score = 0;
+  const BANK = JSON.parse(document.getElementById('quiz-bank').textContent);
+  const PER_PLAYER = 5;
   const $ = id => document.getElementById(id);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // Remember recently asked questions so new rounds prefer unseen ones
+  const seen = (() => { try { return new Set(JSON.parse(localStorage.getItem('quiz-seen') || '[]')); } catch { return new Set(); } })();
+  const remember = id => { seen.add(id); try { localStorage.setItem('quiz-seen', JSON.stringify([...seen].slice(-60))); } catch {} };
+
+  function draw(n) {
+    const fresh = shuffle(BANK.filter(q => !seen.has(q.id)));
+    const old = shuffle(BANK.filter(q => seen.has(q.id)));
+    let picked = fresh.concat(old).slice(0, n);
+    // keep flags to at most a third of the round
+    const maxFlags = Math.ceil(n / 3);
+    const flags = picked.filter(q => q.image);
+    if (flags.length > maxFlags) {
+      const spare = shuffle(BANK.filter(q => !q.image && !picked.includes(q)));
+      picked = picked.filter(q => !q.image).concat(flags.slice(0, maxFlags));
+      while (picked.length < n && spare.length) picked.push(spare.pop());
+    }
+    return shuffle(picked).map(q => ({ ...q, options: shuffle(q.options) }));
+  }
+
+  // Setup
+  const renderNames = () => {
+    const n = +document.querySelector('input[name=players]:checked').value;
+    const box = $('names'); const prev = [...box.querySelectorAll('input')].map(i => i.value);
+    box.innerHTML = '';
+    if (n === 1) return;
+    for (let i = 0; i < n; i++) {
+      const l = document.createElement('label');
+      l.innerHTML = `<span>Player ${i + 1}</span>`;
+      const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 20; inp.placeholder = `Player ${i + 1}`; inp.value = prev[i] || '';
+      l.appendChild(inp); box.appendChild(l);
+    }
+  };
+  document.querySelectorAll('input[name=players]').forEach(r => r.addEventListener('change', renderNames));
+  renderNames();
+
+  let players = [], queue = [], step = 0;
+
+  $('setup-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = +document.querySelector('input[name=players]:checked').value;
+    const names = [...$('names').querySelectorAll('input')].map((i, k) => i.value.trim() || `Player ${k + 1}`);
+    players = (n === 1 ? ['You'] : names).map(name => ({ name, score: 0 }));
+    start();
+  });
+
+  function start() {
+    const qs = draw(PER_PLAYER * players.length);
+    queue = qs.map((q, i) => ({ q, p: i % players.length }));
+    players.forEach(p => p.score = 0);
+    step = 0;
+    $('setup').hidden = true; $('done').hidden = true; $('play').hidden = false;
+    show();
+  }
+
   function show() {
-    const q = Q[i];
-    $('counter').textContent = `Question ${i + 1} of ${Q.length}`;
-    $('bar').style.width = (i / Q.length * 100) + '%';
+    const { q, p } = queue[step];
+    const round = Math.floor(step / players.length) + 1;
+    $('counter').textContent = `Question ${round} of ${PER_PLAYER}`;
+    $('turn').textContent = players.length > 1 ? `${players[p].name}'s turn` : '';
+    $('bar').style.width = (step / queue.length * 100) + '%';
     $('q').textContent = q.question;
+    const flag = $('flag');
+    if (q.image) { flag.src = q.image; flag.alt = 'A flag'; flag.hidden = false; } else { flag.hidden = true; flag.removeAttribute('src'); }
     $('fb').hidden = true; $('row').hidden = true;
     $('opts').innerHTML = '';
     q.options.forEach(o => {
@@ -34,33 +124,48 @@
     });
     $('opts').querySelector('button').focus();
   }
+
   function answer(btn, choice) {
-    const q = Q[i], ok = choice === q.answer;
-    if (ok) score++;
+    const { q, p } = queue[step];
+    const ok = choice === q.answer;
+    if (ok) players[p].score++;
+    remember(q.id);
     [...$('opts').children].forEach(b => { b.disabled = true; if (b.textContent === q.answer) b.classList.add('right'); });
     if (!ok) btn.classList.add('wrong');
-    $('fb').hidden = false;
     $('fb').innerHTML = '';
-    const p = document.createElement('p'); p.textContent = (ok ? 'Correct. ' : `It was ${q.answer}. `) + q.explanation;
-    const a = document.createElement('a'); a.href = q.url; a.textContent = `Read about the ${q.answer}`;
-    const p2 = document.createElement('p'); p2.style.marginTop = '8px'; p2.appendChild(a);
-    $('fb').append(p, p2);
-    $('score').textContent = `Score: ${score} of ${i + 1}`;
-    $('next').textContent = i + 1 < Q.length ? 'Next question' : 'See your result';
+    const t = document.createElement('p'); t.textContent = (ok ? 'Correct. ' : `The answer is ${q.answer}. `) + q.explanation;
+    $('fb').appendChild(t);
+    if (q.url) {
+      const a = document.createElement('a'); a.href = q.url; a.target = '_blank'; a.textContent = 'Read more on this culture';
+      const p2 = document.createElement('p'); p2.style.marginTop = '8px'; p2.appendChild(a); $('fb').appendChild(p2);
+    }
+    $('fb').hidden = false;
+    $('score').textContent = players.map(pl => `${pl.name}: ${pl.score}`).join('   ');
+    $('next').textContent = step + 1 < queue.length ? 'Next' : 'See results';
     $('row').hidden = false; $('next').focus();
   }
+
   $('next').addEventListener('click', () => {
-    i++;
-    if (i < Q.length) return show();
-    $('bar').style.width = '100%';
-    $('counter').textContent = 'Finished';
-    $('q').textContent = `You got ${score} of ${Q.length}.`;
-    $('opts').innerHTML = ''; $('fb').hidden = true;
-    $('score').textContent = '';
-    $('next').textContent = 'Play again';
-    $('next').onclick = () => location.reload();
+    step++;
+    if (step < queue.length) return show();
+    finish();
   });
-  if (Q.length) show(); else $('q').textContent = 'No questions yet.';
+
+  function finish() {
+    $('play').hidden = true; $('done').hidden = false;
+    const ranked = players.slice().sort((a, b) => b.score - a.score);
+    if (players.length === 1) $('result').textContent = `You got ${players[0].score} of ${PER_PLAYER}.`;
+    else {
+      const top = ranked.filter(p => p.score === ranked[0].score);
+      $('result').textContent = top.length > 1 ? `It's a tie between ${top.map(p => p.name).join(' and ')}.` : `${top[0].name} wins.`;
+    }
+    $('board').innerHTML = '';
+    ranked.forEach(p => { const li = document.createElement('li'); li.innerHTML = `<span></span><strong></strong>`; li.querySelector('span').textContent = p.name; li.querySelector('strong').textContent = `${p.score} / ${PER_PLAYER}`; $('board').appendChild(li); });
+    $('again').focus();
+  }
+
+  $('again').addEventListener('click', start);
+  $('change').addEventListener('click', () => { $('done').hidden = true; $('setup').hidden = false; });
 })();
 </script>
 {% endblock %}
