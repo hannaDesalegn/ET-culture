@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import Branch, Culture, CulturePhoto, LanguageFamily, MediaItem, QuizQuestion, Theme
+from .models import Branch, Culture, CulturePhoto, LanguageFamily, MediaItem, Theme
 
 
 @admin.register(LanguageFamily)
@@ -30,7 +30,7 @@ class CultureAdmin(admin.ModelAdmin):
     fieldsets = [
         ("Identity", {"fields": ["name", "self_name", "amharic_name", "language", "branch"]}),
         ("Featured", {"fields": ["featured", "order", "hook", "recognition"]}),
-        ("Content", {"fields": ["summary", "traditions", "festivals", "food", "clothing", "music", "narration", "source_links"]}),
+        ("Content", {"fields": ["summary", "traditions", "festivals", "food", "clothing", "music", "farming", "extra_sections", "narration", "source_links"]}),
         ("Accuracy (admin only)", {"fields": ["sources", "needs_review", "review_note"]}),
     ]
 
@@ -64,8 +64,3 @@ class MediaItemAdmin(admin.ModelAdmin):
         if obj.image:
             return format_html('<img src="{}" style="height:48px;border-radius:4px">', obj.image.url)
         return ""
-
-
-@admin.register(QuizQuestion)
-class QuizQuestionAdmin(admin.ModelAdmin):
-    list_display = ["question", "answer", "order"]

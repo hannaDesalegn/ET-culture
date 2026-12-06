@@ -65,6 +65,8 @@ class Culture(models.Model):
     food = models.TextField(blank=True)
     clothing = models.TextField(blank=True)
     music = models.TextField(blank=True, help_text="Music, dance, instruments")
+    farming = models.TextField(blank=True, help_text="Farming, herding, fishing")
+    extra_sections = models.JSONField(default=list, blank=True, help_text='[{"title": "...", "body": "..."}]')
     narration = models.FileField(upload_to="narrations/", blank=True)
 
     source_links = models.TextField(blank=True, help_text="Public sources, one per line: Title | URL")
@@ -144,19 +146,6 @@ class CulturePhoto(models.Model):
     @property
     def credit(self):
         return f"{self.author}, {self.license}, via Wikimedia Commons"
-
-
-class QuizQuestion(models.Model):
-    question = models.CharField(max_length=255)
-    answer = models.ForeignKey(Culture, on_delete=models.CASCADE, related_name="quiz_questions")
-    explanation = models.TextField(blank=True)
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ["order"]
-
-    def __str__(self):
-        return self.question
 
 
 class Theme(models.Model):
