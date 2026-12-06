@@ -45,7 +45,7 @@ class ExhibitTests(TestCase):
         html = self.client.get(reverse("exhibit:home")).content.decode()
         self.assertIn("Cushitic", html)
         self.assertIn("Oromoo", html)
-        self.assertIn("13 cultures in depth", html)
+        self.assertIn("Explore the cultures", html)
         self.assertNotIn("Are you from", html)
 
     def test_submission_is_pending_until_approved(self):
@@ -112,7 +112,7 @@ class ExhibitTests(TestCase):
 
     def test_tigray_has_places_with_photos(self):
         html = self.client.get(Culture.objects.get(name="Tigrayans").get_absolute_url()).content.decode()
-        for text in ["Aksum", "Debre Damo", "Gheralta", "Stele 2 at Aksum"]:
+        for text in ["Aksum", "Debre Damo", "Gheralta", "Negash", "Stele 2 at Aksum", "Eating tihlo"]:
             self.assertIn(text, html)
 
     def test_cover_photo_not_repeated_in_sections(self):
@@ -123,9 +123,10 @@ class ExhibitTests(TestCase):
 
     def test_culture_without_photo_renders(self):
         nuer = Culture.objects.get(name="Nuer")
-        self.assertFalse(nuer.photos.exists())
-        self.assertEqual(self.client.get(nuer.get_absolute_url()).status_code, 200)
-        self.assertIn("textonly", self.client.get(reverse("exhibit:home")).content.decode())
+        self.assertTrue(nuer.photos.exists())
+        html = self.client.get(nuer.get_absolute_url()).content.decode()
+        self.assertIn("via Flickr", html)
+        self.assertIn("live.staticflickr.com", html)
 
     def test_featured_page_shows_story_credit_and_pager(self):
         konso = Culture.objects.get(name="Konso")
