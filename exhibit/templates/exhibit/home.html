@@ -1,0 +1,115 @@
+{% extends "exhibit/base.html" %}
+{% block content %}
+<section class="intro">
+  <div>
+    <h1>The peoples of Ethiopia, through their art</h1>
+    <p>Ethiopia is home to more than 80 peoples, each with its own language, traditions and ways of making art. Browse them by the language family they belong to, open a people to see its culture, and add your own work.</p>
+  </div>
+  <div>
+    <p>{{ culture_count }} entries from the national census list, grouped into the Semitic, Cushitic and Omotic branches of Afroasiatic and the Nilo-Saharan family.</p>
+    <p style="margin-top:16px"><a class="btn" href="{% url 'exhibit:submit' %}">Share your art</a></p>
+  </div>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Ways to browse">
+  <button role="tab" id="tab-tree" aria-controls="panel-tree" aria-selected="true">By language family</button>
+  <button role="tab" id="tab-az" aria-controls="panel-az" aria-selected="false" tabindex="-1">A to Z</button>
+</div>
+
+<section id="panel-tree" role="tabpanel" aria-labelledby="tab-tree">
+  {% for family in families %}
+  <div class="family">
+    <div class="family-head"><h2>{{ family.name }}</h2></div>
+    <div class="branches">
+      {% for branch in family.branches.all %}
+      <div class="branch reveal" id="{{ branch.slug }}">
+        <div class="branch-top">
+          <div>
+            <h3>{{ branch.name }}</h3>
+            <p class="branch-count">{{ branch.cultures.all|length }} on the list</p>
+          </div>
+          <p>{{ branch.intro }}</p>
+        </div>
+        <div class="peoples">
+          {% for c in branch.cultures.all %}
+          <a class="person{% if c.media_count %} has-art{% endif %}" href="{% url 'exhibit:culture' c.slug %}">
+            <span class="n">{{ c.display_name }}</span>
+            {% if c.amharic_name %}<span class="am">{{ c.amharic_name }}</span>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  {% if unclassified %}
+  <div class="family">
+    <div class="family-head"><h2>Other recognized peoples</h2></div>
+    <div class="branch plain reveal">
+      <p class="muted">Peoples on the national list whose language grouping we are still confirming with sources.</p>
+      <div class="peoples">
+        {% for c in unclassified %}
+        <a class="person" href="{% url 'exhibit:culture' c.slug %}"><span class="n">{{ c.display_name }}</span>{% if c.amharic_name %}<span class="am">{{ c.amharic_name }}</span>{% endif %}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section id="panel-az" role="tabpanel" aria-labelledby="tab-az" hidden>
+  <label class="visually-hidden" for="az-search" style="position:absolute;left:-9999px">Search peoples</label>
+  <input class="az-filter" id="az-search" type="text" placeholder="Search by name, Amharic name or language" autocomplete="off">
+  <div class="az" id="az-list">
+    {% for c in all_cultures %}
+    <a href="{% url 'exhibit:culture' c.slug %}" data-q="{{ c.name|lower }} {{ c.self_name|lower }} {{ c.amharic_name }} {{ c.language|lower }}">
+      <span class="n">{{ c.display_name }}</span>
+      <span class="meta">{% if c.amharic_name %}<span class="am">{{ c.amharic_name }}</span>{% endif %}{% if c.amharic_name and c.branch %}, {% endif %}{% if c.branch %}{{ c.branch.name }}{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if recent %}
+<section class="section">
+  <div class="section-head"><h2>Recently added</h2><a href="{% url 'exhibit:gallery' %}">See the full gallery</a></div>
+  <div class="grid">
+    {% for item in recent %}{% include "exhibit/_card.html" with show_culture=True %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (() => {
+    const tabs = [...document.querySelectorAll('[role=tab]')];
+    const select = (tab, focus) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+      document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length], true);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length], true);
+      });
+    });
+    const input = document.getElementById('az-search');
+    const items = [...document.querySelectorAll('#az-list a')];
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      items.forEach(a => a.hidden = q && !a.dataset.q.includes(q));
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); } });
+  })();
+</script>
+{% endblock %}
