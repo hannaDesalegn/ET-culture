@@ -1,11 +1,13 @@
 from django.core.management.base import BaseCommand
 
 from exhibit import featured_data, seed_data
-from exhibit.models import Branch, Culture, CulturePhoto, LanguageFamily, QuizQuestion, Theme
+from exhibit.models import Branch, Culture, CulturePhoto, LanguageFamily, Theme
+
+CONTENT_FIELDS = ["traditions", "festivals", "food", "clothing", "music", "farming"]
 
 
 class Command(BaseCommand):
-    help = "Load language families, branches, the census list of peoples and themes. Safe to run twice."
+    help = "Load language families, branches, the census list, featured content and photos. Safe to run twice."
 
     def handle(self, *args, **options):
         families = {}
@@ -23,36 +25,31 @@ class Command(BaseCommand):
             _, was_created = Culture.objects.get_or_create(
                 name=name,
                 defaults={
-                    "self_name": self_name,
-                    "amharic_name": amharic,
-                    "language": language,
+                    "self_name": self_name, "amharic_name": amharic, "language": language,
                     "branch": branches.get(branch) if branch else None,
-                    "sources": seed_data.SOURCE_NOTE,
-                    "review_note": note,
-                    "needs_review": True,
+                    "sources": seed_data.SOURCE_NOTE, "review_note": note, "needs_review": True,
                 },
             )
             created += was_created
 
         for i, item in enumerate(featured_data.FEATURED):
+            more = featured_data.MORE.get(item["name"], {})
             culture = Culture.objects.get(name=item["name"])
             culture.featured = True
             culture.order = i
             culture.hook = item["hook"]
             culture.recognition = item["recognition"]
             culture.summary = item["summary"]
-            culture.traditions = item.get("traditions", "")
-            culture.festivals = item.get("festivals", "")
-            culture.source_links = "\n".join(f"{t} | {u}" for t, u in item["sources"])
+            for field in CONTENT_FIELDS:
+                setattr(culture, field, more.get(field) or item.get(field, ""))
+            culture.extra_sections = item.get("extra", [])
+            sources = item["sources"] + more.get("sources", [])
+            culture.source_links = "\n".join(f"{t} | {u}" for t, u in sources)
             culture.save()
             culture.photos.all().delete()
             for n, (file, caption, author, lic) in enumerate(item["photos"]):
                 CulturePhoto.objects.create(culture=culture, commons_file=file, caption=caption,
                                             author=author, license=lic, order=n)
-            question, explanation = item["quiz"]
-            QuizQuestion.objects.update_or_create(
-                answer=culture, defaults={"question": question, "explanation": explanation, "order": i}
-            )
 
         for name, intro in seed_data.THEMES:
             Theme.objects.get_or_create(name=name, defaults={"intro": intro})
