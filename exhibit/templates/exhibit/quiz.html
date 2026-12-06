@@ -49,6 +49,8 @@
 (() => {
   const BANK = JSON.parse(document.getElementById('quiz-bank').textContent);
   const PER_PLAYER = 5;
+  // Warm up flag images so they appear instantly during play
+  BANK.filter(q => q.image).forEach(q => { const im = new Image(); im.src = q.image; });
   const $ = id => document.getElementById(id);
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
