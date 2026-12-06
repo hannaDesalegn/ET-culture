@@ -1,0 +1,16 @@
+{% extends "exhibit/base.html" %}
+{% block title %}Gallery, Culture by Art{% endblock %}
+{% block content %}
+<section class="intro" style="grid-template-columns:1fr">
+  <div><h1>Gallery</h1><p>Drawings, photographs, recordings and films shared for the exhibition.</p></div>
+</section>
+<nav class="pills" aria-label="Filter by theme">
+  <a class="pill" href="{% url 'exhibit:gallery' %}" {% if not active_theme %}aria-current="true"{% endif %}>Everything</a>
+  {% for t in themes %}<a class="pill" href="?theme={{ t.slug }}" {% if active_theme == t %}aria-current="true"{% endif %}>{{ t.name }}</a>{% endfor %}
+</nav>
+{% if items %}
+  <div class="grid">{% for item in items %}{% include "exhibit/_card.html" with show_culture=True %}{% endfor %}</div>
+{% else %}
+  <div class="empty">Nothing here yet. <a href="{% url 'exhibit:submit' %}">Be the first to share your work.</a></div>
+{% endif %}
+{% endblock %}
