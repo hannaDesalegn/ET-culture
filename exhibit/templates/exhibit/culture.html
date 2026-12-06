@@ -23,10 +23,19 @@
       <p class="lead">{{ culture.summary }}</p>
       <div class="story">
         {% if culture.traditions %}<section class="reveal"><h2>Ways of life</h2><p>{{ culture.traditions }}</p></section>{% endif %}
-        {% if culture.festivals %}<section class="reveal"><h2>Festivals</h2><p>{{ culture.festivals }}</p></section>{% endif %}
-        {% if culture.food %}<section class="reveal"><h2>Food</h2><p>{{ culture.food }}</p></section>{% endif %}
-        {% if culture.clothing %}<section class="reveal"><h2>Clothing and crafts</h2><p>{{ culture.clothing }}</p></section>{% endif %}
+        {% if culture.festivals %}<section class="reveal"><h2>Festivals and gatherings</h2><p>{{ culture.festivals }}</p></section>{% endif %}
         {% if culture.music %}<section class="reveal"><h2>Music and dance</h2><p>{{ culture.music }}</p></section>{% endif %}
+        {% if culture.food %}<section class="reveal"><h2>Food and coffee</h2><p>{{ culture.food }}</p></section>{% endif %}
+        {% if culture.farming %}<section class="reveal"><h2>Farming and herding</h2><p>{{ culture.farming }}</p></section>{% endif %}
+        {% if culture.clothing %}<section class="reveal"><h2>Clothing and crafts</h2><p>{{ culture.clothing }}</p></section>{% endif %}
+        {% if culture.extra_sections %}
+        <section class="reveal places">
+          <h2>Places</h2>
+          <div class="place-grid">
+            {% for s in culture.extra_sections %}<div><h3>{{ s.title }}</h3><p>{{ s.body }}</p></div>{% endfor %}
+          </div>
+        </section>
+        {% endif %}
       </div>
       {% if culture.narration %}<div style="margin-top:32px"><audio src="{{ culture.narration.url }}" controls preload="none"></audio></div>{% endif %}
     </article>
@@ -36,6 +45,7 @@
         {% if culture.branch %}<div><dt>Language branch</dt><dd>{{ culture.branch.name }}, {{ culture.branch.family.name }}</dd></div>{% endif %}
         {% if culture.self_name and culture.self_name != culture.name %}<div><dt>Census name</dt><dd>{{ culture.name }}</dd></div>{% endif %}
       </dl>
+      <a class="btn" href="{% url 'exhibit:quiz' %}">Test yourself</a>
     </aside>
   </div>
 
