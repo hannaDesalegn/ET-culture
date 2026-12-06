@@ -594,6 +594,10 @@ FEATURED += [
             "adulthood. He runs across the backs of a line of cattle several times while relatives and guests "
             "who have gathered for the occasion look on."
         ),
+        "music": (
+            "Evangadi is the Hamar night dance, a courtship dance for young people that begins in the evening. "
+            "It often follows a bull jumping ceremony and can go on through the night."
+        ),
         "farming": (
             "The Hamar are semi-pastoralists. Cattle are highly valued, and families also grow sorghum, which "
             "is kept in round storage baskets raised off the ground."
@@ -606,6 +610,7 @@ FEATURED += [
             ("Wikipedia: Hamar people", "https://en.wikipedia.org/wiki/Hamar_people"),
             ("The Digging Stick (2015): The Hamer and the bull jumping ceremony", "https://www.repository.up.ac.za/handle/2263/49371"),
             ("University of Missouri: Hamar culture summary", "https://dice.missouri.edu/assets/docs/afro-asiatic/Hamar.pdf"),
+            ("Rainbow Tours: Hamar bull jumping and Evangadi", "https://www.rainbowtours.co.uk/ethiopia/experiences/turmi-region-hamar-bulljumping-event"),
         ],
         "photos": [
             ("Hamer Women, Ethiopia (15022363689).jpg", "Hamar women", "Rod Waddington", "CC BY-SA 2.0"),
