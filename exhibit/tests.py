@@ -115,6 +115,35 @@ class ExhibitTests(TestCase):
         for text in ["Aksum", "Debre Damo", "Gheralta", "Negash", "Stele 2 at Aksum", "Eating tihlo"]:
             self.assertIn(text, html)
 
+    def test_tigray_places_use_two_by_two_grid(self):
+        html = self.client.get(Culture.objects.get(name="Tigrayans").get_absolute_url()).content.decode()
+        self.assertIn('places-grid n4', html)
+
+    def test_sources_collapse_after_three(self):
+        html = self.client.get(Culture.objects.get(name="Tigrayans").get_absolute_url()).content.decode()
+        self.assertIn('id="sources-toggle"', html)
+        self.assertIn('aria-expanded="false"', html)
+        self.assertIn('class="more-source" hidden', html)
+
+    def test_amhara_clothing_shows_real_kemis_not_wedding_gown(self):
+        html = self.client.get(Culture.objects.get(name="Amhara").get_absolute_url()).content.decode()
+        self.assertNotIn("8756229693", html)
+        self.assertIn("Habesha_Dress.jpg", html)
+
+    def test_deeper_sections_render_with_photos(self):
+        checks = {
+            "Harari": ["Shuwalid", "The hyena men", "28398246962"],
+            "Afar": ["Lake Asale", "Berahile", "amole"],
+            "Konso": ["cheka", "Food and coffee", "Farming and herding"],
+            "Oromo": ["Hora Arsadi", "Siinqee"],
+            "Gurage": ["round house", "Traditional_gurage_house.jpg"],
+            "Hamar": ["Evangadi"],
+        }
+        for name, texts in checks.items():
+            html = self.client.get(Culture.objects.get(name=name).get_absolute_url()).content.decode()
+            for t in texts:
+                self.assertIn(t, html, f"{name}: {t}")
+
     def test_cover_photo_not_repeated_in_sections(self):
         amhara = Culture.objects.get(name="Amhara")
         self.assertEqual(amhara.cover.section, "")
