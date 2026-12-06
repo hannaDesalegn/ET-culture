@@ -43,6 +43,8 @@ class Command(BaseCommand):
             for field in CONTENT_FIELDS:
                 setattr(culture, field, more.get(field) or item.get(field, ""))
             culture.extra_sections = item.get("extra", []) or more.get("extra", [])
+            culture.places_title = item.get("places_title", "")
+            culture.places_intro = item.get("places_intro", "")
             sources = item["sources"] + more.get("sources", [])
             culture.source_links = "\n".join(f"{t} | {u}" for t, u in sources)
             culture.save()

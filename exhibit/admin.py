@@ -30,7 +30,7 @@ class CultureAdmin(admin.ModelAdmin):
     fieldsets = [
         ("Identity", {"fields": ["name", "self_name", "amharic_name", "language", "branch"]}),
         ("Featured", {"fields": ["featured", "order", "hook", "recognition"]}),
-        ("Content", {"fields": ["summary", "traditions", "festivals", "food", "clothing", "music", "farming", "extra_sections", "narration", "source_links"]}),
+        ("Content", {"fields": ["summary", "traditions", "festivals", "food", "clothing", "music", "farming", "places_title", "places_intro", "extra_sections", "narration", "source_links"]}),
         ("Accuracy (admin only)", {"fields": ["sources", "needs_review", "review_note"]}),
     ]
 

@@ -66,6 +66,8 @@ class Culture(models.Model):
     clothing = models.TextField(blank=True)
     music = models.TextField(blank=True, help_text="Music, dance, instruments")
     farming = models.TextField(blank=True, help_text="Farming, herding, fishing")
+    places_title = models.CharField(max_length=120, blank=True)
+    places_intro = models.TextField(blank=True)
     extra_sections = models.JSONField(default=list, blank=True, help_text='[{"title": "...", "body": "..."}]')
     narration = models.FileField(upload_to="narrations/", blank=True)
 
