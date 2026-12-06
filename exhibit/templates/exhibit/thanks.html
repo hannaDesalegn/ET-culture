@@ -1,0 +1,11 @@
+{% extends "exhibit/base.html" %}
+{% block content %}
+<section class="form-wrap" style="padding:48px 0">
+  <h1>Thank you</h1>
+  <p class="muted" style="margin-top:12px">Your work has been sent. Coordinators will review it, and once approved it will appear in the gallery and on the exhibition screen.</p>
+  <p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn" href="{% url 'exhibit:submit' %}">Share another</a>
+    <a class="btn ghost" href="{% url 'exhibit:home' %}">Explore the peoples</a>
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "exhibit/base.html" %}
+{% block title %}Share your art, Culture by Art{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  <h1>Share your art</h1>
+  <p>Send a drawing, painting, photograph, song, poem recording or short film about an Ethiopian culture. Coordinators review every submission before it appears in the exhibition.</p>
+
+  <form class="submit" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+
+    <fieldset>
+      <legend>Your work</legend>
+      {% include "exhibit/_field.html" with f=form.title %}
+      {% include "exhibit/_field.html" with f=form.description %}
+      {% include "exhibit/_field.html" with f=form.culture %}
+      <div class="field checks"><label>Themes</label>{{ form.themes }}</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Files</legend>
+      <p class="muted">Add an image, a sound recording, a video, or an image together with sound.</p>
+      {% include "exhibit/_field.html" with f=form.image %}
+      {% include "exhibit/_field.html" with f=form.audio %}
+      {% include "exhibit/_field.html" with f=form.video %}
+    </fieldset>
+
+    <fieldset>
+      <legend>About you</legend>
+      {% include "exhibit/_field.html" with f=form.artist %}
+      {% include "exhibit/_field.html" with f=form.contact %}
+      {% include "exhibit/_field.html" with f=form.is_own_work %}
+      <div id="source-fields">
+        {% include "exhibit/_field.html" with f=form.source_url %}
+        <div style="height:20px"></div>
+        {% include "exhibit/_field.html" with f=form.license %}
+      </div>
+      {% include "exhibit/_field.html" with f=form.confirm_rights %}
+    </fieldset>
+
+    <div><button class="btn" type="submit">Send for review</button></div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const own = document.getElementById('id_is_own_work');
+  const src = document.getElementById('source-fields');
+  const sync = () => src.hidden = own.checked;
+  own.addEventListener('change', sync); sync();
+</script>
+{% endblock %}
