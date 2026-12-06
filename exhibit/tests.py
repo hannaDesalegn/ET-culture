@@ -37,7 +37,7 @@ class ExhibitTests(TestCase):
 
     def test_pages_load(self):
         oromo = Culture.objects.get(name="Oromo")
-        for url in [reverse("exhibit:home"), reverse("exhibit:gallery"), reverse("exhibit:submit"),
+        for url in [reverse("exhibit:home"), reverse("exhibit:gallery"), reverse("exhibit:submit"), reverse("exhibit:quiz"),
                     reverse("exhibit:slideshow"), reverse("exhibit:culture", args=[oromo.slug])]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
@@ -45,7 +45,8 @@ class ExhibitTests(TestCase):
         html = self.client.get(reverse("exhibit:home")).content.decode()
         self.assertIn("Cushitic", html)
         self.assertIn("Oromoo", html)
-        self.assertIn("Other recognized peoples", html)
+        self.assertIn("Nine cultures in depth", html)
+        self.assertNotIn("Are you from", html)
 
     def test_submission_is_pending_until_approved(self):
         culture = Culture.objects.get(name="Sidama")
@@ -90,3 +91,30 @@ class ExhibitTests(TestCase):
                                  image=png(), status=MediaItem.APPROVED)
         for url in [reverse("exhibit:gallery"), reverse("exhibit:slideshow"), reverse("exhibit:home")]:
             self.assertNotIn("0911000000", self.client.get(url).content.decode())
+
+    def test_featured_cultures_have_story_photos_sources_and_quiz(self):
+        from .models import QuizQuestion
+        featured = Culture.objects.filter(featured=True)
+        self.assertEqual(featured.count(), 9)
+        for c in featured:
+            self.assertTrue(c.summary and (c.traditions or c.festivals), c.name)
+            self.assertTrue(c.photos.exists(), c.name)
+            self.assertTrue(c.source_list, c.name)
+            self.assertTrue(QuizQuestion.objects.filter(answer=c).exists(), c.name)
+
+    def test_featured_page_shows_story_credit_and_pager(self):
+        konso = Culture.objects.get(name="Konso")
+        html = self.client.get(reverse("exhibit:culture", args=[konso.slug])).content.decode()
+        self.assertIn("dry-stone terraces", html)
+        self.assertIn("via Wikimedia Commons", html)
+        self.assertIn("whc.unesco.org/en/list/1333", html)
+        self.assertIn("Next", html)
+
+    def test_quiz_options_include_answer(self):
+        import json, re
+        html = self.client.get(reverse("exhibit:quiz")).content.decode()
+        data = json.loads(re.search(r'id="quiz-data" type="application/json">(.*?)</script>', html, re.S).group(1))
+        self.assertEqual(len(data), 9)
+        for q in data:
+            self.assertIn(q["answer"], q["options"])
+            self.assertEqual(len(set(q["options"])), 4)
