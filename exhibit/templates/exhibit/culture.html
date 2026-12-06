@@ -1,0 +1,69 @@
+{% extends "exhibit/base.html" %}
+{% block title %}{{ culture.display_name }}, Culture by Art{% endblock %}
+{% block content %}
+<section class="culture-head">
+  <div>
+    {% if culture.branch %}
+    <div class="lineage">
+      <span>{{ culture.branch.family.name }}</span><span aria-hidden="true">/</span>
+      <a href="{% url 'exhibit:home' %}#{{ culture.branch.slug }}">{{ culture.branch.name }}</a>
+    </div>
+    {% endif %}
+    <h1>{{ culture.display_name }}</h1>
+    {% if culture.amharic_name %}<p class="am-big">{{ culture.amharic_name }}</p>{% endif %}
+  </div>
+  <a class="btn ghost" href="{% url 'exhibit:submit' %}?culture={{ culture.pk }}">Add art for this people</a>
+</section>
+
+<dl class="info">
+  {% if culture.self_name and culture.self_name != culture.name %}<div><dt>Also listed as</dt><dd>{{ culture.name }}</dd></div>{% endif %}
+  {% if culture.language %}<div><dt>Language</dt><dd>{{ culture.language }}</dd></div>{% endif %}
+  {% if culture.branch %}<div><dt>Language branch</dt><dd>{{ culture.branch.name }}</dd></div>{% endif %}
+  <div><dt>Works in the exhibition</dt><dd>{{ media|length }}</dd></div>
+</dl>
+
+{% if culture.narration %}
+<div class="narration">
+  <span>Listen to the story</span>
+  <audio src="{{ culture.narration.url }}" controls preload="none"></audio>
+</div>
+{% endif %}
+
+{% if culture.summary %}<p class="summary">{{ culture.summary }}</p>{% endif %}
+
+{% if culture.traditions or culture.festivals or culture.food or culture.clothing or culture.music %}
+<div class="story">
+  {% if culture.traditions %}<div class="reveal"><h3>Traditions</h3><p>{{ culture.traditions }}</p></div>{% endif %}
+  {% if culture.festivals %}<div class="reveal"><h3>Festivals</h3><p>{{ culture.festivals }}</p></div>{% endif %}
+  {% if culture.food %}<div class="reveal"><h3>Food</h3><p>{{ culture.food }}</p></div>{% endif %}
+  {% if culture.clothing %}<div class="reveal"><h3>Clothing and crafts</h3><p>{{ culture.clothing }}</p></div>{% endif %}
+  {% if culture.music %}<div class="reveal"><h3>Music and dance</h3><p>{{ culture.music }}</p></div>{% endif %}
+</div>
+{% endif %}
+
+{% if media %}
+<section class="section">
+  <div class="section-head"><h2>Art</h2></div>
+  <div class="grid">{% for item in media %}{% include "exhibit/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if not culture.featured %}
+<div class="invite">
+  <div>
+    <h3>Are you from the {{ culture.display_name }} community?</h3>
+    <p>Help this page grow. Share a drawing, a photo, a song you recorded or a story told in your language.</p>
+  </div>
+  <a class="btn" href="{% url 'exhibit:submit' %}?culture={{ culture.pk }}">Share your work</a>
+</div>
+{% endif %}
+
+{% if related %}
+<section class="section">
+  <div class="section-head"><h2>Other {{ culture.branch.name }} peoples</h2></div>
+  <div class="peoples">
+    {% for c in related %}<a class="person" href="{% url 'exhibit:culture' c.slug %}"><span class="n">{{ c.display_name }}</span>{% if c.amharic_name %}<span class="am">{{ c.amharic_name }}</span>{% endif %}</a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
