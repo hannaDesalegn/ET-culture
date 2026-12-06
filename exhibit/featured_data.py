@@ -91,7 +91,6 @@ FEATURED = [
         ],
         "photos": [
             ("Wolayita.jpg", "Rural Wolaytta", "Mimi Abebayehu", "CC BY-SA 4.0"),
-            ("Men playing leke.jpg", "Men playing leke, a game of the Gifaataa season", "Ella Lachow", "CC BY-SA 4.0"),
         ],
         "quiz": ("Gifaataa, meaning “the beginning”, is the New Year of which people?",
                  "Gifaataa is the Wolaytta New Year, inscribed by UNESCO in 2025."),
@@ -203,7 +202,6 @@ FEATURED = [
         ],
         "photos": [
             ("Gurage women with Gurage attire.jpg", "Gurage women in traditional dress", "Unknown author", "CC0"),
-            ("Ensete ventricosum - Habitus 1.jpg", "Enset, the false banana", "Rillke", "CC BY-SA 3.0"),
         ],
         "quiz": ("Elders of which people settle disputes under the Yejoka tree?",
                  "The Gurage customary law, Qicha, is applied by elders meeting under the Yejoka tree."),
