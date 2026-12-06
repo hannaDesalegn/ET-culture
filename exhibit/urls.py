@@ -1,0 +1,14 @@
+from django.urls import path
+
+from . import views
+
+app_name = "exhibit"
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("culture/<slug:slug>/", views.culture_detail, name="culture"),
+    path("gallery/", views.gallery, name="gallery"),
+    path("submit/", views.submit, name="submit"),
+    path("submit/thanks/", views.thanks, name="thanks"),
+    path("slideshow/", views.slideshow, name="slideshow"),
+]
