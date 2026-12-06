@@ -239,6 +239,8 @@ FEATURED = [
             ("ET Tigray asv2018-01 img26 Debre Damo Monastery.jpg", "Debre Damo monastery on its flat-topped mountain", "A. Savin", "FAL", "Debre Damo"),
             ("Abuna Yemata Guh Mural.jpg", "Wall painting inside Abuna Yemata Guh", "Mark Fischer", "CC BY-SA 2.0", "Gheralta"),
         ],
+        "places_title": "Historic places of Tigray",
+        "places_intro": "Three sites that show how old and how deep Tigray's history runs.",
         "extra": [
             {"title": "Aksum", "body": (
                 "Aksum was the capital of the ancient Aksumite kingdom on the Tigray plateau. Its ruins, from "
@@ -427,6 +429,12 @@ FEATURED += [
             "the celebration gathers at the bath of Emperor Fasilides.\n\n"
             "Meskel, in late September, marks the finding of the True Cross. On its eve a great bonfire, "
             "the Demera, is lit, and the next morning people mark a cross on their foreheads with its ash."
+        ),
+        "places_title": "Gondar, Gojjam and Wollo",
+        "places_intro": (
+            "These are historic provinces of the Amhara homeland, not separate peoples. Each has its own "
+            "landscape, history and character. Wollo is shared with many Oromo, and Christians and Muslims "
+            "have long lived there side by side."
         ),
         "extra": [
             {"title": "Gondar", "body": (
