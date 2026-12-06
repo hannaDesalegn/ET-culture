@@ -231,16 +231,23 @@ FEATURED = [
             ("Lonely Planet: Debre Damo", "https://www.lonelyplanet.com/points-of-interest/debre-damo/1425204"),
             ("The Met: Rock-hewn churches of Tigray", "https://www.metmuseum.org/perspectives/tigray"),
             ("Wikipedia: Abuna Yemata Guh", "https://en.wikipedia.org/wiki/Abuna_Yemata_Guh"),
+            ("Oman Observer: King Negash and the Al Nejashi Mosque", "https://www.omanobserver.om/article/28253/Features/the-untold-story-of-king-negash-and-the-al-nejashi-mosque"),
+            ("University of Warsaw: NeGaSh Project", "https://archeo-orient.idub.uw.edu.pl/en/negash-project/"),
         ],
         "photos": [
             ("Ashenda Group (35136520136).jpg", "Girls celebrating Ashenda in Tigray", "Rod Waddington", "CC BY-SA 2.0"),
             ("Ashenda 2018 at Balloni Stadium Mekelle.jpg", "Girls dancing at Ashenda in Mekelle, 2018", "Tesfawel", "CC BY-SA 4.0", "festivals"),
+            ("https://live.staticflickr.com/7539/15256125303_12f2303cf1_b.jpg", "Eating tihlo in Tigray", "Rod Waddington", "CC BY-SA 2.0", "food", "https://www.flickr.com/photos/64607715@N05/15256125303"),
+            ("NegashMosque.jpg", "The Al-Nejashi mosque at Negash", "Evan Williams", "CC BY-SA 4.0", "Negash"),
             ("Aksum, stele 2 (stele di roma) 07.jpg", "Stele 2 at Aksum", "Sailko", "CC BY 3.0", "Aksum"),
             ("ET Tigray asv2018-01 img26 Debre Damo Monastery.jpg", "Debre Damo monastery on its flat-topped mountain", "A. Savin", "FAL", "Debre Damo"),
             ("Abuna Yemata Guh Mural.jpg", "Wall painting inside Abuna Yemata Guh", "Mark Fischer", "CC BY-SA 2.0", "Gheralta"),
         ],
         "places_title": "Historic places of Tigray",
-        "places_intro": "Three sites that show how old and how deep Tigray's history runs.",
+        "places_intro": (
+            "Ancient Aksum, early Christian monasteries and churches, and the town that sheltered the first "
+            "Muslims to come to Africa."
+        ),
         "extra": [
             {"title": "Aksum", "body": (
                 "Aksum was the capital of the ancient Aksumite kingdom on the Tigray plateau. Its ruins, from "
@@ -261,6 +268,13 @@ FEATURED = [
                 "or sheer cliffs. To enter Abuna Yemata Guh, priests and visitors climb a vertical rock face on "
                 "carved hand and foot holds and then cross a narrow ledge above a drop of about 300 metres. "
                 "Inside, the walls are covered with paintings."
+            )},
+            {"title": "Negash", "body": (
+                "Around 615, a group of companions of the Prophet Muhammad fled persecution in Mecca and found "
+                "refuge in the Aksumite kingdom, whose king, remembered in Arabic as al-Najashi, welcomed them. "
+                "They settled at Negash. Its Al-Nejashi mosque is regarded as the first mosque in Africa, and "
+                "tradition holds that companions of the Prophet are buried there. The story is remembered as a "
+                "lasting symbol of Christians and Muslims living side by side."
             )},
         ],
         "quiz": ("During which people's August festival do girls tie a tall grass around their dresses?",
@@ -311,6 +325,9 @@ MORE = {
             ("Google Arts & Culture, Visit Oromia: Buna Qalaa", "https://artsandculture.google.com/story/YQUxjlTwmrIbfA"),
             ("Buna Qalaa ritual and coffee ceremony among Ilu Abbabor Oromo", "https://reference-global.com/article/10.0000/s-j-issr.854"),
         ],
+        "photos": [
+            ("https://live.staticflickr.com/3774/11363573376_8a125f4dd8_b.jpg", "Roasting coffee for a coffee ceremony", "David Stanley", "CC BY 2.0", "food", "https://www.flickr.com/photos/79721788@N00/11363573376"),
+        ],
     },
     "Sidama": {
         "farming": (
@@ -320,6 +337,9 @@ MORE = {
         ),
         "sources": [
             ("Rift Valley Institute: Coffee in Sidama, Gedeo and Guji (2026)", "https://riftvalley.net/wp-content/uploads/2026/09/RVI-20260904_PEA-Coffee_SidamaGedeoGuji.pdf"),
+        ],
+        "photos": [
+            ("https://live.staticflickr.com/8338/8242931437_29c178181d_b.jpg", "A farmer growing enset with cabbage in Sidama", "ILRI", "CC BY-NC-SA 2.0", "farming", "https://www.flickr.com/photos/7155605@N03/8242931437"),
         ],
     },
     "Gurage": {
@@ -418,10 +438,15 @@ FEATURED += [
             "Stews called wot are served on top, among them doro wot, a chicken stew served with hard-boiled "
             "eggs. People tear off pieces of injera with the right hand to scoop up the food."
         ),
+        "farming": (
+            "Most Amhara are highland farmers. Teff, the tiny grain behind injera, is grown on the plateaus "
+            "and harvested by hand."
+        ),
         "clothing": (
             "Women wear the habesha kemis, a long white cotton dress with a coloured woven border near the "
-            "hem. Men and women both wear the netela, a light shawl that is draped in different ways for "
-            "different occasions, such as church or mourning."
+            "hem. Men and women both wear the netela, a light cotton shawl, and the way it is draped changes "
+            "with the occasion, from everyday wear to celebrations and mourning. These white cotton clothes "
+            "are worn by Christian and Muslim women alike."
         ),
         "festivals": (
             "Timket, the Epiphany, is celebrated on 19 and 20 January. On the eve, called Ketera, processions "
@@ -462,6 +487,8 @@ FEATURED += [
             ("UNESCO: Celebration of Timket, nomination letter", "https://ich.unesco.org/doc/src/41358.pdf"),
             ("UNESCO: Commemoration feast of the finding of the True Holy Cross", "https://ich.unesco.org/en/RL/commemoration-feast-of-the-finding-of-the-true-holy-cross-of-christ-00858"),
             ("Wikipedia: Eskista", "https://en.wikipedia.org/wiki/Eskista"),
+            ("eHRAF: Culture summary, Amhara", "https://ehrafworldcultures.yale.edu/cultures/mp05/summary"),
+            ("Wikibooks: Culture of Ethiopia, clothing", "https://en.wikibooks.org/wiki/World_Cultures/Culture_in_Africa/Culture_of_Ethiopia"),
             ("Wikipedia: Qenet", "https://en.wikipedia.org/wiki/Qenet"),
             ("Wikipedia: Tizita", "https://en.wikipedia.org/wiki/Tizita"),
             ("Oestigaard & Gedef: Gish Abay, the source of the Blue Nile", "https://www.witpress.com/Secure/elibrary/papers/WS11/WS11003FU1.pdf"),
@@ -475,7 +502,8 @@ FEATURED += [
             ("Azmari in a tejbeit.jpg", "An azmari playing in a tej house", "meg and rahul", "CC BY 2.0", "music"),
             ("Ready to be served, fresh Injera.JPG", "Fresh injera", "PhoTom", "CC BY-SA 4.0", "food"),
             ("Demera bonfire.jpg", "The Demera bonfire on the eve of Meskel", "Redietmd", "CC BY-SA 4.0", "festivals"),
-            ("The Teff Harvest, Northern Ethiopia (3131617016).jpg", "Harvesting teff in the northern highlands", "A. Davey", "CC BY 2.0"),
+            ("The Teff Harvest, Northern Ethiopia (3131617016).jpg", "Harvesting teff in the northern highlands", "A. Davey", "CC BY 2.0", "farming"),
+            ("https://live.staticflickr.com/8415/8756229693_77cc16e8e5_b.jpg", "Guests in white habesha dress at a wedding", "Still Moments", "CC BY 2.0", "clothing", "https://www.flickr.com/photos/34260342@N04/8756229693"),
         ],
         "quiz": ("Eskista, the “dancing shoulders”, began among which people?",
                  "Eskista is the Amhara shoulder dance, now performed across Ethiopia."),
@@ -510,6 +538,7 @@ FEATURED += [
         "photos": [
             ("Hamer Women, Ethiopia (15022363689).jpg", "Hamar women", "Rod Waddington", "CC BY-SA 2.0"),
             ("Hamer Trader, Ethiopia (15044746559).jpg", "A Hamar trader at the Dimeka market", "Rod Waddington", "CC BY-SA 2.0"),
+            ("Hamer Woman, Turmi (6193932573).jpg", "A Hamar woman with ochre-coated hair, Turmi", "Rod Waddington", "CC BY-SA 2.0", "clothing"),
             ("Cattle Lined Up (11747495164).jpg", "Cattle lined up for a bull jumping ceremony", "David Stanley", "CC BY 2.0", "traditions"),
         ],
         "quiz": ("Ukuli, bull jumping, is a coming-of-age ceremony of which people?",
@@ -538,6 +567,7 @@ FEATURED += [
         ],
         "photos": [
             ("Anuak Tribe (12099793256).jpg", "Anywaa people at Dimma", "Rod Waddington", "CC BY-SA 2.0"),
+            ("https://live.staticflickr.com/2883/11875693354_4d1562d715_b.jpg", "Crossing the Baro River", "Richard Bangs", "CC BY-SA 2.0", "farming", "https://www.flickr.com/photos/76524361@N00/11875693354"),
         ],
         "quiz": ("Which Gambela people are known as “people of the river”, farming and fishing along the Baro?",
                  "The Anywaa (Anuak) farm and fish along the rivers of Gambela."),
@@ -565,7 +595,9 @@ FEATURED += [
             ("EBSCO Research Starters: Nuer people", "https://ebsco.com/research-starters/ethnic-and-cultural-studies/nuer-people"),
             ("SAGE Encyclopedia of African Religion: Nuer", "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/nuer"),
         ],
-        "photos": [],
+        "photos": [
+            ("https://live.staticflickr.com/8480/8204614353_6d725fcb60_b.jpg", "A Nuer settlement on the Baro River", "UNICEF Ethiopia", "CC BY-NC-ND 2.0", "", "https://www.flickr.com/photos/86783452@N02/8204614353"),
+        ],
         "quiz": ("Which people call themselves Naath?",
                  "Naath is the name the Nuer use for themselves."),
     },
