@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 
-from exhibit import seed_data
-from exhibit.models import Branch, Culture, LanguageFamily, Theme
+from exhibit import featured_data, seed_data
+from exhibit.models import Branch, Culture, CulturePhoto, LanguageFamily, QuizQuestion, Theme
 
 
 class Command(BaseCommand):
@@ -34,10 +34,31 @@ class Command(BaseCommand):
             )
             created += was_created
 
+        for i, item in enumerate(featured_data.FEATURED):
+            culture = Culture.objects.get(name=item["name"])
+            culture.featured = True
+            culture.order = i
+            culture.hook = item["hook"]
+            culture.recognition = item["recognition"]
+            culture.summary = item["summary"]
+            culture.traditions = item.get("traditions", "")
+            culture.festivals = item.get("festivals", "")
+            culture.source_links = "\n".join(f"{t} | {u}" for t, u in item["sources"])
+            culture.save()
+            culture.photos.all().delete()
+            for n, (file, caption, author, lic) in enumerate(item["photos"]):
+                CulturePhoto.objects.create(culture=culture, commons_file=file, caption=caption,
+                                            author=author, license=lic, order=n)
+            question, explanation = item["quiz"]
+            QuizQuestion.objects.update_or_create(
+                answer=culture, defaults={"question": question, "explanation": explanation, "order": i}
+            )
+
         for name, intro in seed_data.THEMES:
             Theme.objects.get_or_create(name=name, defaults={"intro": intro})
 
         self.stdout.write(self.style.SUCCESS(
             f"{len(families)} families, {len(branches)} branches, "
-            f"{Culture.objects.count()} cultures ({created} new), {Theme.objects.count()} themes"
+            f"{Culture.objects.count()} cultures ({created} new), "
+            f"{Culture.objects.filter(featured=True).count()} featured, {CulturePhoto.objects.count()} photos"
         ))
