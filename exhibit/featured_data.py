@@ -119,7 +119,7 @@ FEATURED = [
         "photos": [
             ("Agricultural terraces in the Konso Cultural Landscape.jpg", "Terraced fields in the Konso highlands", "JosepMGracia", "CC BY-SA 4.0"),
             ("Konso waka funerary statues at Konso Cultural Centre, Ethiopia.jpg", "Carved waka figures", "JosepMGracia", "CC BY-SA 4.0"),
-            ("Hilltop Village (11549489463).jpg", "A walled hilltop village", "David Stanley", "CC BY 2.0"),
+            ("Hilltop Village (11549489463).jpg", "A walled hilltop village", "David Stanley", "CC BY 2.0", "traditions"),
         ],
         "quiz": ("Which people built dry-stone terraces up to five metres high and live in walled hilltop towns?",
                  "The Konso Cultural Landscape was listed as a World Heritage Site in 2011."),
@@ -172,7 +172,7 @@ FEATURED = [
         ],
         "photos": [
             ("City Gate, Harar Jugol (14464345823).jpg", "A gate in the Jugol wall", "Rod Waddington", "CC BY-SA 2.0"),
-            ("DSC 0047 The interior of Harari house.jpg", "Carved niches inside a Harari house", "Naif Mohamed", "CC BY-SA 4.0"),
+            ("DSC 0047 The interior of Harari house.jpg", "Carved niches inside a Harari house", "Naif Mohamed", "CC BY-SA 4.0", "traditions"),
             ("Spice Market, Harar Jugol (14449618904).jpg", "The spice market in Harar Jugol", "Rod Waddington", "CC BY-SA 2.0"),
         ],
         "quiz": ("Whose walled city holds 82 mosques and 102 shrines?",
@@ -226,10 +226,40 @@ FEATURED = [
             ("ENA: Ashenda, Shadey, Ashendye, Solel (2025)", "https://www.ena.et/web/eng/w/eng_7180572"),
             ("Africanews: Tigray women celebrate Ashenda (2023)", "https://www.africanews.com/2023/08/25/ethiopia-tigray-women-celebrate-ashenda-festival-after-war-hiatus/"),
             ("Wikipedia: Ashenda", "https://en.wikipedia.org/wiki/Ashenda"),
+            ("UNESCO World Heritage: Aksum", "https://whc.unesco.org/en/list/15"),
+            ("UNESCO: Aksum obelisk reinstallation", "https://whc.unesco.org/en/soc/1163"),
+            ("Lonely Planet: Debre Damo", "https://www.lonelyplanet.com/points-of-interest/debre-damo/1425204"),
+            ("The Met: Rock-hewn churches of Tigray", "https://www.metmuseum.org/perspectives/tigray"),
+            ("Wikipedia: Abuna Yemata Guh", "https://en.wikipedia.org/wiki/Abuna_Yemata_Guh"),
         ],
         "photos": [
             ("Ashenda Group (35136520136).jpg", "Girls celebrating Ashenda in Tigray", "Rod Waddington", "CC BY-SA 2.0"),
-            ("Ashenda festival, Tigray.jpg", "Women singing at Ashenda", "Unknown author", "CC0"),
+            ("Ashenda 2018 at Balloni Stadium Mekelle.jpg", "Girls dancing at Ashenda in Mekelle, 2018", "Tesfawel", "CC BY-SA 4.0", "festivals"),
+            ("Aksum, stele 2 (stele di roma) 07.jpg", "Stele 2 at Aksum", "Sailko", "CC BY 3.0", "Aksum"),
+            ("ET Tigray asv2018-01 img26 Debre Damo Monastery.jpg", "Debre Damo monastery on its flat-topped mountain", "A. Savin", "FAL", "Debre Damo"),
+            ("Abuna Yemata Guh Mural.jpg", "Wall painting inside Abuna Yemata Guh", "Mark Fischer", "CC BY-SA 2.0", "Gheralta"),
+        ],
+        "extra": [
+            {"title": "Aksum", "body": (
+                "Aksum was the capital of the ancient Aksumite kingdom on the Tigray plateau. Its ruins, from "
+                "the 1st to the 13th century, include monolithic obelisks, giant stelae, royal tombs and the "
+                "remains of palaces. Long after Aksum's political power declined in the 10th century, Ethiopian "
+                "emperors still came here to be crowned. One of its great stelae, taken to Rome in the 20th "
+                "century, came back in 2005."
+            )},
+            {"title": "Debre Damo", "body": (
+                "The monastery of Debre Damo sits on top of a flat-topped mountain with sheer sides. The only way "
+                "up is a climb of about fifteen metres with a leather rope, while a monk at the top holds a second "
+                "safety line. It was founded by Abuna Aregawi, one of the Nine Saints, its church is among the "
+                "oldest standing in Ethiopia, and it keeps some of the country's oldest illuminated manuscripts."
+            )},
+            {"title": "Gheralta", "body": (
+                "The Gheralta mountains hold more than 120 rock-hewn and built churches, cut into the sandstone "
+                "since Christianity reached the region in the 4th century. Many are reached only by steep paths "
+                "or sheer cliffs. To enter Abuna Yemata Guh, priests and visitors climb a vertical rock face on "
+                "carved hand and foot holds and then cross a narrow ledge above a drop of about 300 metres. "
+                "Inside, the walls are covered with paintings."
+            )},
         ],
         "quiz": ("During which people's August festival do girls tie a tall grass around their dresses?",
                  "Ashenda is named after that grass and is celebrated across Tigray."),
@@ -255,7 +285,7 @@ FEATURED = [
         ],
         "photos": [
             ("ET Afar asv2018-01 img06 Lake Karum area.jpg", "A camel caravan leaving the salt works at Lake Karum", "A. Savin", "FAL"),
-            ("Traditional house in Afar, Ethiopia.jpg", "A traditional Afar house", "Mintsnot", "CC BY-SA 4.0"),
+            ("Traditional house in Afar, Ethiopia.jpg", "A traditional Afar house", "Mintsnot", "CC BY-SA 4.0", "farming"),
         ],
         "quiz": ("Which people share news through Dagu, exchanging detailed reports whenever they meet?",
                  "Dagu is the Afar word-of-mouth news network."),
@@ -305,6 +335,9 @@ MORE = {
             ("The Reporter: Kitfo central to Meskel celebrations", "https://www.thereporterethiopia.com/26609/"),
             ("Wikipedia: Kitfo", "https://en.wikipedia.org/wiki/Kitfo"),
         ],
+        "photos": [
+            ("Kitfo, Ayib and Injera.jpg", "Kitfo served with ayibe and injera", "Lelaw Wondimu", "CC BY-SA 4.0", "food"),
+        ],
     },
     "Tigrayans": {
         "food": (
@@ -327,6 +360,9 @@ MORE = {
         "sources": [
             ("Kyoto University: Harari basketry and women's craft guilds", "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/8060c667-e297-4e5b-9fea-8da974cb0fca/content"),
             ("Brooklyn College Archives: Harari baskets", "https://bcarchives1.omeka.net/items/show/50"),
+        ],
+        "photos": [
+            ("Baskets of the Harari people.jpg", "Harari baskets", "Imagesdumonde", "CC BY-SA 4.0", "clothing"),
         ],
     },
     "Afar": {
@@ -425,10 +461,13 @@ FEATURED += [
         ],
         "photos": [
             ("ET Gondar asv2018-02 img18 Fasil Ghebbi.jpg", "Fasil Ghebbi, the royal compound in Gondar", "A. Savin", "FAL"),
-            ("Bete Giyorgis 01.jpg", "Bete Giyorgis, a church carved from the rock in Lalibela", "Bernard Gagnon", "CC BY-SA 3.0"),
-            ("ET Bahir Dar asv2018-02 img17 Tis Issat.jpg", "Tis Abay, the Blue Nile Falls", "A. Savin", "FAL"),
+            ("The Precincts Of Emperor Fasilides Bath (2426385315).jpg", "The bath of Emperor Fasilides in Gondar, where Timket is celebrated", "A. Davey", "CC BY 2.0", "Gondar"),
+            ("ET Bahir Dar asv2018-02 img17 Tis Issat.jpg", "Tis Abay, the Blue Nile Falls", "A. Savin", "FAL", "Gojjam"),
+            ("Bete Giyorgis 01.jpg", "Bete Giyorgis, a church carved from the rock in Lalibela", "Bernard Gagnon", "CC BY-SA 3.0", "Wollo"),
+            ("Azmari in a tejbeit.jpg", "An azmari playing in a tej house", "meg and rahul", "CC BY 2.0", "music"),
+            ("Ready to be served, fresh Injera.JPG", "Fresh injera", "PhoTom", "CC BY-SA 4.0", "food"),
+            ("Demera bonfire.jpg", "The Demera bonfire on the eve of Meskel", "Redietmd", "CC BY-SA 4.0", "festivals"),
             ("The Teff Harvest, Northern Ethiopia (3131617016).jpg", "Harvesting teff in the northern highlands", "A. Davey", "CC BY 2.0"),
-            ("Ready to be served, fresh Injera.JPG", "Fresh injera", "PhoTom", "CC BY-SA 4.0"),
         ],
         "quiz": ("Eskista, the “dancing shoulders”, began among which people?",
                  "Eskista is the Amhara shoulder dance, now performed across Ethiopia."),
@@ -463,6 +502,7 @@ FEATURED += [
         "photos": [
             ("Hamer Women, Ethiopia (15022363689).jpg", "Hamar women", "Rod Waddington", "CC BY-SA 2.0"),
             ("Hamer Trader, Ethiopia (15044746559).jpg", "A Hamar trader at the Dimeka market", "Rod Waddington", "CC BY-SA 2.0"),
+            ("Cattle Lined Up (11747495164).jpg", "Cattle lined up for a bull jumping ceremony", "David Stanley", "CC BY 2.0", "traditions"),
         ],
         "quiz": ("Ukuli, bull jumping, is a coming-of-age ceremony of which people?",
                  "Among the Hamar, a young man runs across the backs of cattle to become an adult."),
