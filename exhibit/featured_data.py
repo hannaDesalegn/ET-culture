@@ -90,7 +90,8 @@ FEATURED = [
             ("Wikipedia: Gifaataa", "https://en.wikipedia.org/wiki/Gifaataa"),
         ],
         "photos": [
-            ("Wolaita New year.jpg", "Gifaataa, the Wolaytta New Year", "Kehaa", "CC BY-SA 4.0"),
+            ("Wolayita.jpg", "Rural Wolaytta", "Mimi Abebayehu", "CC BY-SA 4.0"),
+            ("Men playing leke.jpg", "Men playing leke, a game of the Gifaataa season", "Ella Lachow", "CC BY-SA 4.0"),
         ],
         "quiz": ("Gifaataa, meaning “the beginning”, is the New Year of which people?",
                  "Gifaataa is the Wolaytta New Year, inscribed by UNESCO in 2025."),
