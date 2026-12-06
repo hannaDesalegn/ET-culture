@@ -105,6 +105,21 @@ class ExhibitTests(TestCase):
         html = self.client.get(amhara.get_absolute_url()).content.decode()
         for text in ["Gondar", "Gojjam", "Wollo", "Music and dance", "Food and coffee", "Clothing and crafts"]:
             self.assertIn(text, html)
+        # each place and several sections carry their own photo
+        self.assertIn("Tis Abay, the Blue Nile Falls", html)
+        self.assertIn("Bete Giyorgis", html)
+        self.assertIn("with-photo", html)
+
+    def test_tigray_has_places_with_photos(self):
+        html = self.client.get(Culture.objects.get(name="Tigrayans").get_absolute_url()).content.decode()
+        for text in ["Aksum", "Debre Damo", "Gheralta", "Stele 2 at Aksum"]:
+            self.assertIn(text, html)
+
+    def test_cover_photo_not_repeated_in_sections(self):
+        amhara = Culture.objects.get(name="Amhara")
+        self.assertEqual(amhara.cover.section, "")
+        html = self.client.get(amhara.get_absolute_url()).content.decode()
+        self.assertEqual(html.count("<figcaption>Fasil Ghebbi, the royal compound in Gondar."), 1)
 
     def test_culture_without_photo_renders(self):
         nuer = Culture.objects.get(name="Nuer")
