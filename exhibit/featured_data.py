@@ -22,16 +22,27 @@ FEATURED = [
             "rotates every eight years.\n\n"
             "Gadaa reaches beyond politics. It covers conflict resolution, compensation and moral conduct, and "
             "its history, laws, rituals, time reckoning and rules of conduct are taught by oral historians. "
-            "Children learn about it at home and at school."
+            "Children learn about it at home and at school.\n\n"
+            "Gadaa has its own institution for women, Siinqee. On her wedding day a woman receives a thin "
+            "stick, the siinqee, from her mother. It stands for her rights and for peace: when a woman's "
+            "rights are violated, women gather carrying their siinqee, and women who hold it act as "
+            "mediators in conflicts."
         ),
         "festivals": (
-            "Irreecha is a thanksgiving festival held every year, when Oromo people gather from across the "
-            "country to give thanks together."
+            "Irreecha is the Oromo thanksgiving to Waaqa, the Creator, held at the end of the rainy season, "
+            "around the turn of September and October. People walk to sacred lakes carrying fresh green grass "
+            "and flowers, dip them into the water and sprinkle themselves as a sign of thanks and renewal.\n\n"
+            "The biggest gatherings are at Hora Arsadi in Bishoftu, the traditional heart of the festival, and "
+            "at Hora Finfinnee in Addis Ababa, led by the Abbaa Gadaas with songs and dancing."
         ),
         "sources": [
             ("UNESCO: Gada system, an indigenous democratic socio-political system of the Oromo",
              "https://ich.unesco.org/en/RL/gada-system-an-indigenous-democratic-socio-political-system-of-the-oromo-01164"),
             ("Wikimedia Commons: Irreecha Festival", "https://commons.wikimedia.org/wiki/File:Irreecha_Festival.jpg"),
+            ("allAfrica: Irreechaa cements togetherness (2024)", "https://allafrica.com/stories/202410030613.html"),
+            ("The Reporter: Irreechaa at Hora Arsadi", "https://www.thereporterethiopia.com/42099/"),
+            ("UNESCO: Gada system, nomination file", "https://webarchive.unesco.org/web/20200701125538/https://ich.unesco.org/doc/src/30581.pdf"),
+            ("Jimma University: The role of the Siiqqee institution", "https://ejhs.ju.edu.et/index.php/gadaa/article/view/2495"),
         ],
         "photos": [
             ("Irreecha Festival.jpg", "Irreecha, the Oromo thanksgiving festival", "Mohammed Kassahun", "CC BY-SA 4.0"),
