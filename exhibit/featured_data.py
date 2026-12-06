@@ -196,11 +196,32 @@ FEATURED = [
         "sources": [
             ("UNESCO World Heritage: Harar Jugol, the Fortified Historic Town", "https://whc.unesco.org/en/list/1189"),
             ("UNESCO decision 30 COM 8B.34", "https://whc.unesco.org/en/decisions/?id_decision=1000"),
+            ("UNESCO: Shuwalid festival", "https://ich.unesco.org/en/RL/shuwalid-festival-01845"),
+            ("ENA: UNESCO inscribes Shuwalid festival (2023)", "https://www.ena.et/web/eng/w/eng_3685010"),
+            ("Wikipedia: Spotted hyenas in Harar", "https://en.wikipedia.org/wiki/Spotted_hyenas_in_Harar"),
+            ("Africanews: Feeding hyenas in Harar (2015)", "https://www.africanews.com/2015/12/21/ethiopiafeeding-hyenas-mouth-to-mouth/"),
         ],
         "photos": [
             ("City Gate, Harar Jugol (14464345823).jpg", "A gate in the Jugol wall", "Rod Waddington", "CC BY-SA 2.0"),
             ("DSC 0047 The interior of Harari house.jpg", "Carved niches inside a Harari house", "Naif Mohamed", "CC BY-SA 4.0", "traditions"),
             ("Spice Market, Harar Jugol (14449618904).jpg", "The spice market in Harar Jugol", "Rod Waddington", "CC BY-SA 2.0"),
+            ("https://live.staticflickr.com/2300/2144297311_874d86d39a_b.jpg", "A gate of Harar, near where Shuwalid is celebrated", "A. Davey", "CC BY 2.0", "Shuwalid", "https://www.flickr.com/photos/40595948@N00/2144297311"),
+            ("https://live.staticflickr.com/7573/28398246962_c6c61133c7_b.jpg", "Feeding the hyenas at night in Harar", "CMoravec", "CC BY 2.0", "The hyena men", "https://www.flickr.com/photos/21822583@N08/28398246962"),
+        ],
+        "places_title": "More from Harar",
+        "places_intro": "Two traditions the city is known for, one sacred and one surprising.",
+        "extra": [
+            {"title": "Shuwalid", "body": (
+                "Shuwalid is a three-day Harari festival that marks the end of six extra days of fasting kept "
+                "after Ramadan. It is celebrated at the shrines of Aw Shulum Ahmed and Aw Akebara by the main "
+                "gates of the walled city, with zikri songs and readings in Arabic and Harari and the beat of "
+                "karabu drums. UNESCO inscribed it in 2023."
+            )},
+            {"title": "The hyena men", "body": (
+                "Spotted hyenas have lived around Harar for at least five hundred years, cleaning the city of "
+                "its organic waste. Since around the 1960s, a few families have fed them by hand after dark "
+                "outside the walls. The hyena men give each animal a name and call it in to eat."
+            )},
         ],
         "quiz": ("Whose walled city holds 82 mosques and 102 shrines?",
                  "Harar Jugol, home of the Harari, was listed as a World Heritage Site in 2006."),
