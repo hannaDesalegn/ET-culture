@@ -106,7 +106,8 @@ class Culture(models.Model):
 
     @property
     def cover(self):
-        return self.photos.first()
+        photos = list(self.photos.all())
+        return next((p for p in photos if not p.section), photos[0] if photos else None)
 
 
 class CulturePhoto(models.Model):
@@ -118,6 +119,8 @@ class CulturePhoto(models.Model):
     author = models.CharField(max_length=150)
     license = models.CharField(max_length=60)
     order = models.PositiveIntegerField(default=0)
+    section = models.CharField(max_length=60, blank=True,
+                               help_text="Show beside this section: traditions, festivals, music, food, farming, clothing, or a place title")
     show_in_slideshow = models.BooleanField(default=True)
 
     class Meta:

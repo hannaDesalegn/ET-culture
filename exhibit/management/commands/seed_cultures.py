@@ -42,14 +42,17 @@ class Command(BaseCommand):
             culture.summary = item["summary"]
             for field in CONTENT_FIELDS:
                 setattr(culture, field, more.get(field) or item.get(field, ""))
-            culture.extra_sections = item.get("extra", [])
+            culture.extra_sections = item.get("extra", []) or more.get("extra", [])
             sources = item["sources"] + more.get("sources", [])
             culture.source_links = "\n".join(f"{t} | {u}" for t, u in sources)
             culture.save()
             culture.photos.all().delete()
-            for n, (file, caption, author, lic) in enumerate(item["photos"]):
+            photos = list(item["photos"]) + more.get("photos", [])
+            for n, photo in enumerate(photos):
+                file, caption, author, lic = photo[:4]
+                section = photo[4] if len(photo) > 4 else ""
                 CulturePhoto.objects.create(culture=culture, commons_file=file, caption=caption,
-                                            author=author, license=lic, order=n)
+                                            author=author, license=lic, order=n, section=section)
 
         for name, intro in seed_data.THEMES:
             Theme.objects.get_or_create(name=name, defaults={"intro": intro})
