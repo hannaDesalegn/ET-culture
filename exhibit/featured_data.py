@@ -261,3 +261,264 @@ FEATURED = [
                  "Dagu is the Afar word-of-mouth news network."),
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# Additional sections for the first nine cultures (food, crafts, farming...)
+# ---------------------------------------------------------------------------
+
+MORE = {
+    "Oromo": {
+        "food": (
+            "Coffee sits at the centre of Oromo social life. In buna qalaa, “slaughtered coffee”, dried "
+            "coffee cherries are cooked whole in butter and shared with neighbours as a sign of hospitality. "
+            "It accompanies Oromo rituals, including Gadaa ceremonies. A common blessing wishes people coffee "
+            "and peace together."
+        ),
+        "sources": [
+            ("Google Arts & Culture, Visit Oromia: Buna Qalaa", "https://artsandculture.google.com/story/YQUxjlTwmrIbfA"),
+            ("Buna Qalaa ritual and coffee ceremony among Ilu Abbabor Oromo", "https://reference-global.com/article/10.0000/s-j-issr.854"),
+        ],
+    },
+    "Sidama": {
+        "farming": (
+            "The Sidama highlands are one of the coffee areas known around the world, together with "
+            "neighbouring Gedeo and Guji. Enset is grown alongside coffee and is the base of dishes such "
+            "as buurisame."
+        ),
+        "sources": [
+            ("Rift Valley Institute: Coffee in Sidama, Gedeo and Guji (2026)", "https://riftvalley.net/wp-content/uploads/2026/09/RVI-20260904_PEA-Coffee_SidamaGedeoGuji.pdf"),
+        ],
+    },
+    "Gurage": {
+        "food": (
+            "Kitfo, finely chopped beef seasoned with spiced butter, comes from Gurage cuisine. Traditionally "
+            "it is eaten with kocho, a thick flatbread made from fermented enset, alongside ayibe cheese and "
+            "gomen, chopped collard greens. A hot drink called bulla is also made from enset."
+        ),
+        "festivals": (
+            "Meskel is the great Gurage homecoming. People who live and work in the cities travel back to "
+            "their villages, bring new clothes for their parents and relatives, and often an ox or a goat for "
+            "the family. Kitfo is at the heart of the Meskel feast."
+        ),
+        "sources": [
+            ("The Reporter: Kitfo central to Meskel celebrations", "https://www.thereporterethiopia.com/26609/"),
+            ("Wikipedia: Kitfo", "https://en.wikipedia.org/wiki/Kitfo"),
+        ],
+    },
+    "Tigrayans": {
+        "food": (
+            "Tihlo comes from Agame in eastern Tigray. Barley is roasted, ground and kneaded into a dough, "
+            "which is pinched into small balls and laid around a bowl of spicy meat stew. Each ball is "
+            "speared with a long two-pronged fork and dipped into the stew. It is served at holidays and "
+            "community gatherings."
+        ),
+        "sources": [
+            ("Wikipedia: Tihlo", "https://en.wikipedia.org/wiki/Tihlo"),
+            ("allAfrica: Tihlo, a dish that links cultural heritage (2025)", "https://allafrica.com/stories/202509040489.html"),
+        ],
+    },
+    "Harari": {
+        "clothing": (
+            "Harari women are known for finely coiled grass baskets in bright patterns. Basketry is a respected "
+            "women's craft, and a traditional bride brings a whole set of baskets to her marriage, each made "
+            "for a particular use. Women's weaving guilds in Harar keep the craft alive."
+        ),
+        "sources": [
+            ("Kyoto University: Harari basketry and women's craft guilds", "https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/8060c667-e297-4e5b-9fea-8da974cb0fca/content"),
+            ("Brooklyn College Archives: Harari baskets", "https://bcarchives1.omeka.net/items/show/50"),
+        ],
+    },
+    "Afar": {
+        "farming": (
+            "The Afar are pastoralists who move with their camels, goats and cattle in search of rain and "
+            "grazing. Milk is a staple food, and selling camel milk was traditionally uncommon. Many families "
+            "live in the daboyta, a round house of woven mats over a frame of bent poles that can be taken "
+            "down and carried when the herds move."
+        ),
+        "sources": [
+            ("Gebremichael et al. (2019): Camel milk production in Afar", "https://doi.org/10.1186/s13570-019-0147-7"),
+            ("Chocian (2017): Afar nomadic architecture, TU Wien", "https://repositum.tuwien.at/bitstream/20.500.12708/5313/2/Chocian%20Emilia%20-%202017%20-%20Wherever%20it%20rains%20we%20go%20there%20Afar%20nomadic%20architecture...pdf"),
+        ],
+    },
+    "Gedeo": {
+        "food": (
+            "Gedeo land is the home of Yirgacheffe coffee, named after one of its districts and known to "
+            "coffee drinkers around the world. For the Gedeo, coffee is a cultural crop as well as a source "
+            "of income."
+        ),
+        "sources": [
+            ("Wolde et al. (2017): Coffee farming in Gedeo Zone", "https://core.ac.uk/download/234657589.pdf"),
+        ],
+    },
+}
+
+
+# ---------------------------------------------------------------------------
+# Four more featured cultures
+# ---------------------------------------------------------------------------
+
+FEATURED += [
+    {
+        "name": "Amhara",
+        "hook": "Castles of Gondar, the springs of Gojjam and the songs of Wollo",
+        "recognition": "Fasil Ghebbi, UNESCO World Heritage, 1979",
+        "summary": (
+            "The Amhara live mainly in the northwestern highlands and speak Amharic, a Semitic language and "
+            "one of Ethiopia's federal working languages. Their homeland covers historic provinces with very "
+            "different characters, among them Gondar, Gojjam and Wollo."
+        ),
+        "music": (
+            "Eskista, “dancing shoulders”, is the Amhara dance known across Ethiopia. Men, women and "
+            "children roll and bounce the shoulders and tilt the chest while the feet stay almost still.\n\n"
+            "Amhara songs are built on qenet, four pentatonic scales called tizita, bati, ambassel and "
+            "anchihoye. Tizita means memory or longing, and songs in that scale have become a genre of their "
+            "own, often compared to the blues. Village musicians called azmari kept this music alive."
+        ),
+        "food": (
+            "Injera, a large sourdough flatbread made from fermented teff flour, is the base of most meals. "
+            "Stews called wot are served on top, among them doro wot, a chicken stew served with hard-boiled "
+            "eggs. People tear off pieces of injera with the right hand to scoop up the food."
+        ),
+        "clothing": (
+            "Women wear the habesha kemis, a long white cotton dress with a coloured woven border near the "
+            "hem. Men and women both wear the netela, a light shawl that is draped in different ways for "
+            "different occasions, such as church or mourning."
+        ),
+        "festivals": (
+            "Timket, the Epiphany, is celebrated on 19 and 20 January. On the eve, called Ketera, processions "
+            "carry the church tabots to a river or pool, with singing and dancing through the night. In Gondar "
+            "the celebration gathers at the bath of Emperor Fasilides.\n\n"
+            "Meskel, in late September, marks the finding of the True Cross. On its eve a great bonfire, "
+            "the Demera, is lit, and the next morning people mark a cross on their foreheads with its ash."
+        ),
+        "extra": [
+            {"title": "Gondar", "body": (
+                "Ethiopian rulers once moved their royal camps from place to place. Emperor Fasilides made "
+                "Gondar a permanent capital in 1636, and his successors kept building. The royal compound, "
+                "Fasil Ghebbi, is enclosed by a 900-metre wall with about twenty palaces and royal buildings "
+                "and thirty churches. It remained the seat of government until 1864, and painting, "
+                "literature, crafts and music flourished there."
+            )},
+            {"title": "Gojjam", "body": (
+                "Gojjam lies south of Lake Tana, Ethiopia's largest lake. Its highlands hold Gish Abay, the "
+                "spring honoured as the source of the Abay, the Blue Nile, and long linked in tradition with "
+                "the Gihon, the river of Paradise. Below the lake the river drops over Tis Abay, “great "
+                "smoke”, named for the mist the falls throw up."
+            )},
+            {"title": "Wollo", "body": (
+                "Wollo was long a centre of both Christian and Islamic learning. It is home to Lalibela, whose "
+                "churches were carved out of the rock itself. Two of the four qenet scales carry Wollo names: "
+                "bati after a town, and ambassel after the old heart of the historic Bete Amhara."
+            )},
+        ],
+        "sources": [
+            ("UNESCO World Heritage: Fasil Ghebbi, Gondar Region", "https://whc.unesco.org/en/list/19"),
+            ("UNESCO: Gondar palaces and castles campaign", "https://whc.unesco.org/en/activities/156"),
+            ("UNESCO: Celebration of Timket, nomination letter", "https://ich.unesco.org/doc/src/41358.pdf"),
+            ("UNESCO: Commemoration feast of the finding of the True Holy Cross", "https://ich.unesco.org/en/RL/commemoration-feast-of-the-finding-of-the-true-holy-cross-of-christ-00858"),
+            ("Wikipedia: Eskista", "https://en.wikipedia.org/wiki/Eskista"),
+            ("Wikipedia: Qenet", "https://en.wikipedia.org/wiki/Qenet"),
+            ("Wikipedia: Tizita", "https://en.wikipedia.org/wiki/Tizita"),
+            ("Oestigaard & Gedef: Gish Abay, the source of the Blue Nile", "https://www.witpress.com/Secure/elibrary/papers/WS11/WS11003FU1.pdf"),
+            ("Wikipedia: Bete Amhara", "https://en.wikipedia.org/wiki/Bete_Amhara"),
+        ],
+        "photos": [
+            ("ET Gondar asv2018-02 img18 Fasil Ghebbi.jpg", "Fasil Ghebbi, the royal compound in Gondar", "A. Savin", "FAL"),
+            ("Bete Giyorgis 01.jpg", "Bete Giyorgis, a church carved from the rock in Lalibela", "Bernard Gagnon", "CC BY-SA 3.0"),
+            ("ET Bahir Dar asv2018-02 img17 Tis Issat.jpg", "Tis Abay, the Blue Nile Falls", "A. Savin", "FAL"),
+            ("The Teff Harvest, Northern Ethiopia (3131617016).jpg", "Harvesting teff in the northern highlands", "A. Davey", "CC BY 2.0"),
+            ("Ready to be served, fresh Injera.JPG", "Fresh injera", "PhoTom", "CC BY-SA 4.0"),
+        ],
+        "quiz": ("Eskista, the “dancing shoulders”, began among which people?",
+                 "Eskista is the Amhara shoulder dance, now performed across Ethiopia."),
+    },
+    {
+        "name": "Hamar",
+        "hook": "Bull jumping, ochre-red hair and the markets of the lower Omo",
+        "recognition": "",
+        "summary": (
+            "The Hamar, also written Hamer, live in the lower Omo Valley of southwestern Ethiopia and speak "
+            "Hamer, an Omotic language shared with their Banna neighbours. Weekly markets at Turmi and Dimeka "
+            "bring people together from across the area."
+        ),
+        "traditions": (
+            "The best-known Hamar ceremony is ukuli, bull jumping, which marks a young man's passage into "
+            "adulthood. He runs across the backs of a line of cattle several times while relatives and guests "
+            "who have gathered for the occasion look on."
+        ),
+        "farming": (
+            "The Hamar are semi-pastoralists. Cattle are highly valued, and families also grow sorghum, which "
+            "is kept in round storage baskets raised off the ground."
+        ),
+        "clothing": (
+            "Women coat their braided hair with red ochre and fat and wear goatskin dresses decorated with "
+            "cowrie shells and beads. Men shape their hair with coloured clay."
+        ),
+        "sources": [
+            ("Wikipedia: Hamar people", "https://en.wikipedia.org/wiki/Hamar_people"),
+            ("The Digging Stick (2015): The Hamer and the bull jumping ceremony", "https://www.repository.up.ac.za/handle/2263/49371"),
+            ("University of Missouri: Hamar culture summary", "https://dice.missouri.edu/assets/docs/afro-asiatic/Hamar.pdf"),
+        ],
+        "photos": [
+            ("Hamer Women, Ethiopia (15022363689).jpg", "Hamar women", "Rod Waddington", "CC BY-SA 2.0"),
+            ("Hamer Trader, Ethiopia (15044746559).jpg", "A Hamar trader at the Dimeka market", "Rod Waddington", "CC BY-SA 2.0"),
+        ],
+        "quiz": ("Ukuli, bull jumping, is a coming-of-age ceremony of which people?",
+                 "Among the Hamar, a young man runs across the backs of cattle to become an adult."),
+    },
+    {
+        "name": "Anuak",
+        "hook": "People of the river, farming and fishing along the Baro",
+        "recognition": "",
+        "summary": (
+            "The Anywaa, also known as Anuak, live in the lowlands of Gambela in western Ethiopia and across "
+            "the border in South Sudan. They speak Dha-Anywaa, a Nilotic language."
+        ),
+        "farming": (
+            "Anywaa life follows the rivers, among them the Baro, Gilo and Akobo. Families farm the fertile "
+            "riverbanks, keep a few cattle, sheep or goats, and fish, often setting up small temporary villages "
+            "at good fishing places. Sorghum, fish and fowl are everyday food."
+        ),
+        "traditions": (
+            "Villages are self-governing and led by headmen, who can be removed if they rule badly or act like "
+            "dictators. Family and village disputes are settled within the community."
+        ),
+        "sources": [
+            ("Kurimoto (1996): People of the River, subsistence economy of the Anywaa", "https://doi.org/10.15021/00002961"),
+            ("Cultural Survival: The Anuak", "https://www.culturalsurvival.org/publications/cultural-survival-quarterly/anuak-threatened-culture"),
+        ],
+        "photos": [
+            ("Anuak Tribe (12099793256).jpg", "Anywaa people at Dimma", "Rod Waddington", "CC BY-SA 2.0"),
+        ],
+        "quiz": ("Which Gambela people are known as “people of the river”, farming and fishing along the Baro?",
+                 "The Anywaa (Anuak) farm and fish along the rivers of Gambela."),
+    },
+    {
+        "name": "Nuer",
+        "hook": "A way of life built around cattle",
+        "recognition": "",
+        "summary": (
+            "The Nuer, who call themselves Naath and their language Thok Naath, live in Gambela and in South "
+            "Sudan. They speak a Nilotic language."
+        ),
+        "farming": (
+            "The Nuer are agropastoralists: they grow crops and raise cattle, and cattle shape their whole way "
+            "of life. In seasons of heavy rain or scarce grazing, families move with their herds to keep the "
+            "cattle healthy."
+        ),
+        "traditions": (
+            "Wealth is counted in cattle. When a couple marries, the husband's family gives cattle to the "
+            "wife's family as bridewealth, and many relationships between families are tied together through "
+            "these exchanges."
+        ),
+        "sources": [
+            ("Wikipedia: Nuer people", "https://en.wikipedia.org/wiki/Nuer_people"),
+            ("EBSCO Research Starters: Nuer people", "https://ebsco.com/research-starters/ethnic-and-cultural-studies/nuer-people"),
+            ("SAGE Encyclopedia of African Religion: Nuer", "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/nuer"),
+        ],
+        "photos": [],
+        "quiz": ("Which people call themselves Naath?",
+                 "Naath is the name the Nuer use for themselves."),
+    },
+]
