@@ -37,6 +37,10 @@ class Branch(models.Model):
     def __str__(self):
         return f"{self.name} ({self.family})"
 
+    @property
+    def short_intro(self):
+        return self.intro.split(". ")[0].rstrip(".") + "." if self.intro else ""
+
 
 class Culture(models.Model):
     """One people / nationality. The main unit of the exhibition."""
@@ -52,6 +56,9 @@ class Culture(models.Model):
     )
 
     featured = models.BooleanField(default=False, help_text="Has full content (story, narration, media)")
+    order = models.PositiveIntegerField(default=100, help_text="Order among featured cultures")
+    hook = models.CharField(max_length=160, blank=True, help_text="One line shown on the featured card")
+    recognition = models.CharField(max_length=160, blank=True, help_text="e.g. UNESCO World Heritage, 2011")
     summary = models.TextField(blank=True)
     traditions = models.TextField(blank=True, help_text="Customs, ceremonies, ways of life")
     festivals = models.TextField(blank=True)
@@ -59,6 +66,8 @@ class Culture(models.Model):
     clothing = models.TextField(blank=True)
     music = models.TextField(blank=True, help_text="Music, dance, instruments")
     narration = models.FileField(upload_to="narrations/", blank=True)
+
+    source_links = models.TextField(blank=True, help_text="Public sources, one per line: Title | URL")
 
     # Accuracy tracking, admin only, never shown to visitors
     sources = models.TextField(blank=True, help_text="Where the information comes from")
@@ -79,6 +88,75 @@ class Culture(models.Model):
     @property
     def display_name(self):
         return self.self_name or self.name
+
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse("exhibit:culture", args=[self.slug])
+
+    @property
+    def source_list(self):
+        out = []
+        for line in self.source_links.splitlines():
+            if "|" in line:
+                title, url = line.split("|", 1)
+                out.append((title.strip(), url.strip()))
+        return out
+
+    @property
+    def cover(self):
+        return self.photos.first()
+
+
+class CulturePhoto(models.Model):
+    """A freely licensed photograph hosted on Wikimedia Commons."""
+
+    culture = models.ForeignKey(Culture, on_delete=models.CASCADE, related_name="photos")
+    commons_file = models.CharField(max_length=255, help_text="File name on Wikimedia Commons, without 'File:'")
+    caption = models.CharField(max_length=255, blank=True)
+    author = models.CharField(max_length=150)
+    license = models.CharField(max_length=60)
+    order = models.PositiveIntegerField(default=0)
+    show_in_slideshow = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["culture", "order"]
+
+    def __str__(self):
+        return self.commons_file
+
+    def url(self, width=1400):
+        from urllib.parse import quote
+        return f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(self.commons_file)}?width={width}"
+
+    @property
+    def large(self):
+        return self.url(1600)
+
+    @property
+    def thumb(self):
+        return self.url(800)
+
+    @property
+    def page_url(self):
+        from urllib.parse import quote
+        return "https://commons.wikimedia.org/wiki/File:" + quote(self.commons_file.replace(" ", "_"))
+
+    @property
+    def credit(self):
+        return f"{self.author}, {self.license}, via Wikimedia Commons"
+
+
+class QuizQuestion(models.Model):
+    question = models.CharField(max_length=255)
+    answer = models.ForeignKey(Culture, on_delete=models.CASCADE, related_name="quiz_questions")
+    explanation = models.TextField(blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.question
 
 
 class Theme(models.Model):
