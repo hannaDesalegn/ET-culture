@@ -503,7 +503,7 @@ FEATURED += [
             ("Ready to be served, fresh Injera.JPG", "Fresh injera", "PhoTom", "CC BY-SA 4.0", "food"),
             ("Demera bonfire.jpg", "The Demera bonfire on the eve of Meskel", "Redietmd", "CC BY-SA 4.0", "festivals"),
             ("The Teff Harvest, Northern Ethiopia (3131617016).jpg", "Harvesting teff in the northern highlands", "A. Davey", "CC BY 2.0", "farming"),
-            ("https://live.staticflickr.com/8415/8756229693_77cc16e8e5_b.jpg", "Guests in white habesha dress at a wedding", "Still Moments", "CC BY 2.0", "clothing", "https://www.flickr.com/photos/34260342@N04/8756229693"),
+            ("Habesha Dress.jpg", "A habesha kemis with a woven tibeb border", "Alexamanuel9", "CC BY-SA 4.0", "clothing"),
         ],
         "quiz": ("Eskista, the “dancing shoulders”, began among which people?",
                  "Eskista is the Amhara shoulder dance, now performed across Ethiopia."),
