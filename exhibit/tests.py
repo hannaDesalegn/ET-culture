@@ -45,7 +45,7 @@ class ExhibitTests(TestCase):
         html = self.client.get(reverse("exhibit:home")).content.decode()
         self.assertIn("Cushitic", html)
         self.assertIn("Oromoo", html)
-        self.assertIn("Nine cultures in depth", html)
+        self.assertIn("13 cultures in depth", html)
         self.assertNotIn("Are you from", html)
 
     def test_submission_is_pending_until_approved(self):
@@ -92,15 +92,25 @@ class ExhibitTests(TestCase):
         for url in [reverse("exhibit:gallery"), reverse("exhibit:slideshow"), reverse("exhibit:home")]:
             self.assertNotIn("0911000000", self.client.get(url).content.decode())
 
-    def test_featured_cultures_have_story_photos_sources_and_quiz(self):
-        from .models import QuizQuestion
+    def test_featured_cultures_have_story_and_sources(self):
         featured = Culture.objects.filter(featured=True)
-        self.assertEqual(featured.count(), 9)
+        self.assertEqual(featured.count(), 13)
         for c in featured:
-            self.assertTrue(c.summary and (c.traditions or c.festivals), c.name)
-            self.assertTrue(c.photos.exists(), c.name)
+            self.assertTrue(c.summary, c.name)
+            self.assertTrue(c.traditions or c.festivals or c.farming or c.music, c.name)
             self.assertTrue(c.source_list, c.name)
-            self.assertTrue(QuizQuestion.objects.filter(answer=c).exists(), c.name)
+
+    def test_amhara_page_has_places_and_sections(self):
+        amhara = Culture.objects.get(name="Amhara")
+        html = self.client.get(amhara.get_absolute_url()).content.decode()
+        for text in ["Gondar", "Gojjam", "Wollo", "Music and dance", "Food and coffee", "Clothing and crafts"]:
+            self.assertIn(text, html)
+
+    def test_culture_without_photo_renders(self):
+        nuer = Culture.objects.get(name="Nuer")
+        self.assertFalse(nuer.photos.exists())
+        self.assertEqual(self.client.get(nuer.get_absolute_url()).status_code, 200)
+        self.assertIn("textonly", self.client.get(reverse("exhibit:home")).content.decode())
 
     def test_featured_page_shows_story_credit_and_pager(self):
         konso = Culture.objects.get(name="Konso")
@@ -110,11 +120,13 @@ class ExhibitTests(TestCase):
         self.assertIn("whc.unesco.org/en/list/1333", html)
         self.assertIn("Next", html)
 
-    def test_quiz_options_include_answer(self):
+    def test_quiz_bank_is_valid_and_has_flags(self):
         import json, re
         html = self.client.get(reverse("exhibit:quiz")).content.decode()
-        data = json.loads(re.search(r'id="quiz-data" type="application/json">(.*?)</script>', html, re.S).group(1))
-        self.assertEqual(len(data), 9)
-        for q in data:
+        bank = json.loads(re.search(r'id="quiz-bank" type="application/json">(.*?)</script>', html, re.S).group(1))
+        self.assertGreaterEqual(len(bank), 45)
+        self.assertEqual(len({q["id"] for q in bank}), len(bank))
+        for q in bank:
             self.assertIn(q["answer"], q["options"])
             self.assertEqual(len(set(q["options"])), 4)
+        self.assertTrue(any(q.get("image") for q in bank))
