@@ -19,7 +19,7 @@
   {% for p in photos %}
   <figure class="reveal">
     <img src="{{ p.thumb }}" alt="{{ p.caption }}" loading="lazy" data-zoom="{{ p.large }}" data-caption="{{ p.caption }}, {{ p.culture.display_name }}. {{ p.credit }}">
-    <figcaption><a class="c" href="{{ p.culture.get_absolute_url }}">{{ p.culture.display_name }}</a>, {{ p.caption|lower }}. <a href="{{ p.page_url }}" target="_blank" rel="noopener">{{ p.credit }}</a></figcaption>
+    <figcaption><a class="c" href="{{ p.culture.get_absolute_url }}">{{ p.culture.display_name }}</a>. {{ p.caption }}. <a href="{{ p.page_url }}" target="_blank" rel="noopener">{{ p.credit }}</a></figcaption>
   </figure>
   {% endfor %}
 </div>
