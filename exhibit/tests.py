@@ -103,7 +103,7 @@ class ExhibitTests(TestCase):
     def test_amhara_page_has_places_and_sections(self):
         amhara = Culture.objects.get(name="Amhara")
         html = self.client.get(amhara.get_absolute_url()).content.decode()
-        for text in ["Gondar", "Gojjam", "Wollo", "Music and dance", "Food and coffee", "Clothing and crafts"]:
+        for text in ["Gondar, Gojjam and Wollo", "not separate peoples", "Music and dance", "Food and coffee", "Clothing and crafts"]:
             self.assertIn(text, html)
         # each place and several sections carry their own photo
         self.assertIn("Tis Abay, the Blue Nile Falls", html)
@@ -133,7 +133,8 @@ class ExhibitTests(TestCase):
         self.assertIn("dry-stone terraces", html)
         self.assertIn("via Wikimedia Commons", html)
         self.assertIn("whc.unesco.org/en/list/1333", html)
-        self.assertIn("Next", html)
+        self.assertNotIn("Previous", html)
+        self.assertIn("Other Cushitic peoples", html)
 
     def test_quiz_bank_is_valid_and_has_flags(self):
         import json, re

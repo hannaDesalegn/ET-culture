@@ -73,11 +73,6 @@ def culture_detail(request, slug):
         "media": approved_media().filter(culture=culture),
         "related": culture.branch.cultures.exclude(pk=culture.pk) if culture.branch else [],
     }
-    if culture.featured:
-        featured = list(featured_cultures())
-        i = next(n for n, c in enumerate(featured) if c.pk == culture.pk)
-        context["prev"] = featured[i - 1]
-        context["next"] = featured[(i + 1) % len(featured)]
     return render(request, "exhibit/culture.html", context)
 
 

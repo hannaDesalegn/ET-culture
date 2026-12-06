@@ -43,7 +43,7 @@
 
   {% if places %}
   <section class="section">
-    <div class="section-head"><h2>Places</h2></div>
+    <div class="section-head"><div><h2>{{ culture.places_title|default:"Places" }}</h2>{% if culture.places_intro %}<p>{{ culture.places_intro }}</p>{% endif %}</div></div>
     <div class="places-grid">
       {% for pl in places %}
       <article class="place reveal">
@@ -91,12 +91,7 @@
 </section>
 {% endif %}
 
-{% if prev %}
-<nav class="pager" aria-label="More cultures">
-  <a href="{{ prev.get_absolute_url }}"><span>Previous</span>{{ prev.display_name }}</a>
-  <a class="next" href="{{ next.get_absolute_url }}"><span>Next</span>{{ next.display_name }}</a>
-</nav>
-{% elif related %}
+{% if related %}
 <section class="section">
   <div class="section-head"><h2>Other {{ culture.branch.name }} peoples</h2></div>
   <div class="names">{% for c in related %}<a href="{{ c.get_absolute_url }}"{% if c.featured %} class="is-featured"{% endif %}>{{ c.display_name }}</a>{% endfor %}</div>
