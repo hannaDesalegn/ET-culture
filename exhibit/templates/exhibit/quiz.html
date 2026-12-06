@@ -1,0 +1,66 @@
+{% extends "exhibit/base.html" %}
+{% block title %}Quiz, Culture by Art{% endblock %}
+{% block content %}
+<div class="quiz" id="quiz">
+  <p class="soft" id="counter"></p>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <h2 id="q"></h2>
+  <div class="options" id="opts"></div>
+  <div class="feedback" id="fb" hidden></div>
+  <div class="row" id="row" hidden>
+    <span class="soft" id="score"></span>
+    <button class="btn" id="next" type="button">Next question</button>
+  </div>
+</div>
+{{ questions|json_script:"quiz-data" }}
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const Q = JSON.parse(document.getElementById('quiz-data').textContent);
+  let i = 0, score = 0;
+  const $ = id => document.getElementById(id);
+  function show() {
+    const q = Q[i];
+    $('counter').textContent = `Question ${i + 1} of ${Q.length}`;
+    $('bar').style.width = (i / Q.length * 100) + '%';
+    $('q').textContent = q.question;
+    $('fb').hidden = true; $('row').hidden = true;
+    $('opts').innerHTML = '';
+    q.options.forEach(o => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = o;
+      b.addEventListener('click', () => answer(b, o));
+      $('opts').appendChild(b);
+    });
+    $('opts').querySelector('button').focus();
+  }
+  function answer(btn, choice) {
+    const q = Q[i], ok = choice === q.answer;
+    if (ok) score++;
+    [...$('opts').children].forEach(b => { b.disabled = true; if (b.textContent === q.answer) b.classList.add('right'); });
+    if (!ok) btn.classList.add('wrong');
+    $('fb').hidden = false;
+    $('fb').innerHTML = '';
+    const p = document.createElement('p'); p.textContent = (ok ? 'Correct. ' : `It was ${q.answer}. `) + q.explanation;
+    const a = document.createElement('a'); a.href = q.url; a.textContent = `Read about the ${q.answer}`;
+    const p2 = document.createElement('p'); p2.style.marginTop = '8px'; p2.appendChild(a);
+    $('fb').append(p, p2);
+    $('score').textContent = `Score: ${score} of ${i + 1}`;
+    $('next').textContent = i + 1 < Q.length ? 'Next question' : 'See your result';
+    $('row').hidden = false; $('next').focus();
+  }
+  $('next').addEventListener('click', () => {
+    i++;
+    if (i < Q.length) return show();
+    $('bar').style.width = '100%';
+    $('counter').textContent = 'Finished';
+    $('q').textContent = `You got ${score} of ${Q.length}.`;
+    $('opts').innerHTML = ''; $('fb').hidden = true;
+    $('score').textContent = '';
+    $('next').textContent = 'Play again';
+    $('next').onclick = () => location.reload();
+  });
+  if (Q.length) show(); else $('q').textContent = 'No questions yet.';
+})();
+</script>
+{% endblock %}
