@@ -116,7 +116,9 @@ class CulturePhoto(models.Model):
     """A freely licensed photograph hosted on Wikimedia Commons."""
 
     culture = models.ForeignKey(Culture, on_delete=models.CASCADE, related_name="photos")
-    commons_file = models.CharField(max_length=255, help_text="File name on Wikimedia Commons, without 'File:'")
+    commons_file = models.CharField(max_length=255, blank=True, help_text="File name on Wikimedia Commons, without 'File:'")
+    image_url = models.URLField(max_length=500, blank=True, help_text="Direct image URL when the photo is not on Commons")
+    source_page = models.URLField(max_length=500, blank=True, help_text="Page of the photo on its source site")
     caption = models.CharField(max_length=255, blank=True)
     author = models.CharField(max_length=150)
     license = models.CharField(max_length=60)
@@ -129,10 +131,12 @@ class CulturePhoto(models.Model):
         ordering = ["culture", "order"]
 
     def __str__(self):
-        return self.commons_file
+        return self.commons_file or self.image_url
 
     def url(self, width=1400):
         from urllib.parse import quote
+        if self.image_url:
+            return self.image_url
         return f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(self.commons_file)}?width={width}"
 
     @property
@@ -146,11 +150,14 @@ class CulturePhoto(models.Model):
     @property
     def page_url(self):
         from urllib.parse import quote
+        if self.source_page:
+            return self.source_page
         return "https://commons.wikimedia.org/wiki/File:" + quote(self.commons_file.replace(" ", "_"))
 
     @property
     def credit(self):
-        return f"{self.author}, {self.license}, via Wikimedia Commons"
+        where = "Flickr" if "flickr.com" in self.source_page else "Wikimedia Commons"
+        return f"{self.author}, {self.license}, via {where}"
 
 
 class Theme(models.Model):

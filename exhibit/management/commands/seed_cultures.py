@@ -53,8 +53,12 @@ class Command(BaseCommand):
             for n, photo in enumerate(photos):
                 file, caption, author, lic = photo[:4]
                 section = photo[4] if len(photo) > 4 else ""
-                CulturePhoto.objects.create(culture=culture, commons_file=file, caption=caption,
-                                            author=author, license=lic, order=n, section=section)
+                page = photo[5] if len(photo) > 5 else ""
+                external = file.startswith("http")
+                CulturePhoto.objects.create(
+                    culture=culture, commons_file="" if external else file, image_url=file if external else "",
+                    source_page=page, caption=caption, author=author, license=lic, order=n, section=section,
+                )
 
         for name, intro in seed_data.THEMES:
             Theme.objects.get_or_create(name=name, defaults={"intro": intro})
