@@ -123,14 +123,30 @@ FEATURED = [
             "Stone stelae are raised every few years to mark the handover of responsibility from the older "
             "generation to the younger one, and carved wooden waka figures commemorate the dead."
         ),
+        "food": (
+            "Among the Konso and their Dirashe neighbours, cheka, a thick fermented drink brewed from sorghum "
+            "and maize with leafy vegetables such as moringa and cabbage, is drunk every day as a staple food "
+            "rather than only as a drink."
+        ),
+        "farming": (
+            "Maize and many varieties of sorghum are the staple crops of the terraces, while cotton and coffee "
+            "are grown to sell. Cattle, sheep and goats give meat and milk. A market is held every day at a "
+            "different place outside one of the towns."
+        ),
         "sources": [
             ("UNESCO World Heritage: Konso Cultural Landscape", "https://whc.unesco.org/en/list/1333"),
             ("UNESCO decision 35 COM 8B.18", "https://whc.unesco.org/en/decisions/4289"),
+            ("Britannica: Konso", "https://www.britannica.com/topic/Konso"),
+            ("Nutritional and alcoholic contents of cheka (2018)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6261204"),
+            ("Sunano (2016): Local beer as staple food in Dirasa and Konso", "https://www.jstage.jst.go.jp/article/jals/26/2/26_81/_article/-char/en"),
+            ("Encyclopedia.com: Konso", "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/konso"),
         ],
         "photos": [
             ("Agricultural terraces in the Konso Cultural Landscape.jpg", "Terraced fields in the Konso highlands", "JosepMGracia", "CC BY-SA 4.0"),
             ("Konso waka funerary statues at Konso Cultural Centre, Ethiopia.jpg", "Carved waka figures", "JosepMGracia", "CC BY-SA 4.0"),
             ("Hilltop Village (11549489463).jpg", "A walled hilltop village", "David Stanley", "CC BY 2.0", "traditions"),
+            ("https://live.staticflickr.com/8057/8166735505_abfc612ab6.jpg", "Drinking cheka together in Konso", "Rod Waddington", "CC BY-SA 2.0", "food", "https://www.flickr.com/photos/64607715@N05/8166735505"),
+            ("https://live.staticflickr.com/3886/15045438020_04da36d870_b.jpg", "A maize store in Konso", "Rod Waddington", "CC BY-SA 2.0", "farming", "https://www.flickr.com/photos/64607715@N05/15045438020"),
         ],
         "quiz": ("Which people built dry-stone terraces up to five metres high and live in walled hilltop towns?",
                  "The Konso Cultural Landscape was listed as a World Heritage Site in 2011."),
