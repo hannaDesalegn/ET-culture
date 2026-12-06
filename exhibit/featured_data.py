@@ -351,10 +351,29 @@ FEATURED = [
         "sources": [
             ("Jemal Mohammed: Dagu, its nature, attributes and reporting praxis", "https://ajol.info/index.php/ejlcc/article/view/280420"),
             ("National Geographic, Out of Eden Walk: Bush RSS Feed", "https://education.nationalgeographic.org/resource/bush-rss-feed/"),
+            ("National Geographic: The salt and the Earth", "https://www.nationalgeographic.com/magazine/2012/01/africas-afar-depression"),
+            ("Al Jazeera: Camel caravans of the Ethiopian salt mines", "https://www.aljazeera.com/gallery/2016/1/13/endangered-camel-caravans-of-the-ethiopian-salt-mines"),
+            ("VOA: Ethiopia's salt trade in the Danakil", "https://www.voanews.com/a/ethiopia-salt-trade-danakil-depression-afar-mining-extraction-industry/1662972.html"),
         ],
         "photos": [
             ("ET Afar asv2018-01 img06 Lake Karum area.jpg", "A camel caravan leaving the salt works at Lake Karum", "A. Savin", "FAL"),
+            ("https://live.staticflickr.com/5564/14739997558_685ee12f3c_b.jpg", "Salt blocks packed for the caravan", "kakna's world", "CC BY-SA 2.0", "Lake Asale", "https://www.flickr.com/photos/23492819@N08/14739997558"),
+            ("https://live.staticflickr.com/5566/14739931679_4af2bdd60f_b.jpg", "A caravan crossing the salt flats", "kakna's world", "CC BY-SA 2.0", "Berahile", "https://www.flickr.com/photos/23492819@N08/14739931679"),
             ("Traditional house in Afar, Ethiopia.jpg", "A traditional Afar house", "Mintsnot", "CC BY-SA 4.0", "farming"),
+        ],
+        "places_title": "The salt road",
+        "places_intro": "For centuries Afar miners and caravans have carried salt from the desert floor to the highlands.",
+        "extra": [
+            {"title": "Lake Asale", "body": (
+                "On the dry bed of Lake Asale, more than a hundred metres below sea level, Afar miners break "
+                "the salt crust by hand and shape it into blocks of a set size. These blocks, called amole, "
+                "were once used across Ethiopia as money."
+            )},
+            {"title": "Berahile", "body": (
+                "Camels and donkeys carry the blocks on a journey of about two days to the market town of "
+                "Berahile, where each load is traded and taxed. From there, trucks take the salt to the rest "
+                "of the country."
+            )},
         ],
         "quiz": ("Which people share news through Dagu, exchanging detailed reports whenever they meet?",
                  "Dagu is the Afar word-of-mouth news network."),
