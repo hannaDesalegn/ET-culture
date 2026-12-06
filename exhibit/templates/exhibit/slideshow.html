@@ -1,0 +1,134 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slideshow, Culture by Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ease: cubic-bezier(.2,.7,.2,1); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #14110e; color: #efe9e1; font-family: "Manrope", "Noto Sans Ethiopic", sans-serif; overflow: hidden; }
+  .stage { position: fixed; inset: 0; display: grid; grid-template-rows: 1fr auto; }
+  .media { position: relative; display: grid; place-items: center; padding: 40px 40px 0; min-height: 0; }
+  .media > * { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; opacity: 0; transition: opacity 1s var(--ease); }
+  .media > .on { opacity: 1; }
+  .sound { display: grid; place-items: center; gap: 24px; text-align: center; }
+  .sound svg { color: #c49a7a; }
+  .caption { padding: 24px 48px 36px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .caption h2 { margin: 0; font-weight: 500; font-size: 30px; }
+  .caption p { margin: 4px 0 0; color: #b9afa3; font-size: 17px; }
+  .caption .culture { color: #c49a7a; font-size: 17px; margin: 0 0 6px; }
+  .brand { text-align: right; color: #8e857b; font-size: 15px; }
+  .brand strong { display: block; color: #efe9e1; font-weight: 500; font-size: 17px; }
+  .progress { position: fixed; left: 0; bottom: 0; height: 3px; background: #c49a7a; width: 0; }
+  .start { position: fixed; inset: 0; display: grid; place-items: center; background: #14110e; z-index: 5; text-align: center; }
+  .start button { font: inherit; font-size: 18px; font-weight: 500; padding: 14px 28px; border-radius: 999px; border: 0; background: #efe9e1; color: #14110e; cursor: pointer; }
+  .start p { color: #8e857b; margin-top: 16px; }
+  .empty { display: grid; place-items: center; height: 100%; color: #b9afa3; font-size: 20px; }
+  @media (prefers-reduced-motion: reduce) { .media > * { transition: none; } }
+</style>
+</head>
+<body>
+{% if items %}
+  <div class="start" id="start">
+    <div>
+      <button id="go">Start the exhibition</button>
+      <p>F for full screen, arrows to move, space to pause</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="media" id="media"></div>
+    <div class="caption">
+      <div><p class="culture" id="c-culture"></p><h2 id="c-title"></h2><p id="c-credit"></p></div>
+      <div class="brand"><strong>Culture by Art</strong>Share your work: scan the QR code at the table</div>
+    </div>
+  </div>
+  <div class="progress" id="bar"></div>
+  <script>
+    const slides = [
+      {% for i in items %}{
+        kind: "{{ i.kind }}",
+        image: "{% if i.image %}{{ i.image.url }}{% endif %}",
+        audio: "{% if i.audio %}{{ i.audio.url }}{% endif %}",
+        video: "{% if i.video %}{{ i.video.url }}{% endif %}",
+        title: "{{ i.title|escapejs }}",
+        credit: "{{ i.credit|escapejs }}",
+        culture: "{% if i.culture %}{{ i.culture.display_name|escapejs }}{% endif %}"
+      },{% endfor %}
+    ];
+    const IMAGE_SECONDS = 10;
+    const media = document.getElementById('media'), bar = document.getElementById('bar');
+    let idx = -1, timer = null, paused = false, current = null, started = 0, duration = 0, raf;
+
+    function clearTimers() { clearTimeout(timer); cancelAnimationFrame(raf); }
+    function tick() {
+      if (!paused && duration) bar.style.width = Math.min(100, (performance.now() - started) / duration * 100) + '%';
+      raf = requestAnimationFrame(tick);
+    }
+    function schedule(ms) { duration = ms; started = performance.now(); timer = setTimeout(next, ms); tick(); }
+
+    function show(i) {
+      clearTimers();
+      if (current) { current.pause && current.pause(); }
+      media.querySelectorAll('audio').forEach(a => a.pause());
+      idx = (i + slides.length) % slides.length;
+      const s = slides[idx];
+      const old = [...media.children];
+      old.forEach(el => { el.classList.remove('on'); setTimeout(() => el.remove(), 1000); });
+
+      let el;
+      if (s.kind === 'video' && s.video) {
+        el = document.createElement('video'); el.src = s.video; el.playsInline = true;
+        if (s.image) el.poster = s.image;
+      } else if (s.image) {
+        el = document.createElement('img'); el.src = s.image; el.alt = s.title;
+      } else {
+        el = document.createElement('div'); el.className = 'sound';
+        el.innerHTML = '<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+      }
+      el.style.position = 'absolute';
+      media.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('on'));
+
+      document.getElementById('c-title').textContent = s.title;
+      document.getElementById('c-credit').textContent = s.credit;
+      document.getElementById('c-culture').textContent = s.culture;
+      bar.style.width = '0';
+
+      current = null;
+      if (el.tagName === 'VIDEO') {
+        current = el; el.onended = next;
+        el.onloadedmetadata = () => { duration = el.duration * 1000; started = performance.now(); tick(); };
+        el.play().catch(() => schedule(IMAGE_SECONDS * 1000));
+      } else if (s.audio) {
+        const a = new Audio(s.audio); current = a; a.onended = () => setTimeout(next, 1500);
+        a.onloadedmetadata = () => { duration = a.duration * 1000 + 1500; started = performance.now(); tick(); };
+        a.play().catch(() => schedule(IMAGE_SECONDS * 1000));
+      } else {
+        schedule(IMAGE_SECONDS * 1000);
+      }
+    }
+    function next() { show(idx + 1); }
+    function prev() { show(idx - 1); }
+    function togglePause() {
+      paused = !paused;
+      if (paused) { clearTimeout(timer); current && current.pause(); }
+      else if (current) current.play(); else { const left = duration - (performance.now() - started); timer = setTimeout(next, Math.max(left, 1000)); }
+    }
+
+    document.getElementById('go').addEventListener('click', () => {
+      document.getElementById('start').remove(); show(0);
+    });
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('start')) return;
+      if (e.key === 'ArrowRight') next();
+      else if (e.key === 'ArrowLeft') prev();
+      else if (e.key === ' ') { e.preventDefault(); togglePause(); }
+      else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    });
+  </script>
+{% else %}
+  <div class="empty">No approved works yet. Approve submissions in the coordinators' page to fill the slideshow.</div>
+{% endif %}
+</body>
+</html>
