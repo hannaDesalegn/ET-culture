@@ -3,7 +3,7 @@
 <section class="hero">
   <div>
     <h1>The cultures of Ethiopia</h1>
-    <p>More than 80 peoples live in Ethiopia, each with its own language and traditions. Start with nine of them in depth, then explore every people on the national list by the language family they belong to.</p>
+    <p>More than 80 peoples live in Ethiopia, each with its own language and traditions. Start with {{ featured|length }} of them in depth, then explore every people on the national list by the language family they belong to.</p>
     <div class="actions">
       <a class="btn" href="#featured">Explore the cultures</a>
       <a class="btn quiet" href="{% url 'exhibit:quiz' %}">Take the quiz</a>
@@ -21,14 +21,14 @@
 <section id="featured">
   <div class="section-head">
     <div>
-      <h2>Nine cultures in depth</h2>
-      <p>Their stories, festivals and ways of life, written from UNESCO records and published research.</p>
+      <h2>{{ featured|length }} cultures in depth</h2>
+      <p>Food, dance, farming, clothing, festivals and gatherings, written from UNESCO records and published research.</p>
     </div>
   </div>
   <div class="mosaic">
     {% for c in featured %}
     <a class="feature reveal{% if forloop.first %} big{% endif %}" href="{{ c.get_absolute_url }}">
-      {% with p=c.cover %}{% if p %}<img src="{{ p.thumb }}" alt="{{ p.caption }}" loading="lazy">{% endif %}{% endwith %}
+      {% with p=c.cover %}{% if p %}<img src="{{ p.thumb }}" alt="{{ p.caption }}" loading="lazy">{% else %}<div class="textonly" aria-hidden="true"><span>{{ c.amharic_name|default:c.display_name }}</span></div>{% endif %}{% endwith %}
       <div class="body">
         <div class="name"><h3>{{ c.display_name }}</h3>{% if c.amharic_name %}<span class="am">{{ c.amharic_name }}</span>{% endif %}</div>
         <p>{{ c.hook }}</p>
@@ -89,7 +89,7 @@
 <section class="band reveal">
   <div>
     <h2>How well do you know them?</h2>
-    <p>{{ quiz_count }} questions about festivals, landscapes and traditions from across the country.</p>
+    <p>Five random questions each from a bank of {{ quiz_count }}, including regional flags. Play alone or take turns with up to four players.</p>
   </div>
   <a class="btn" href="{% url 'exhibit:quiz' %}">Start the quiz</a>
 </section>
