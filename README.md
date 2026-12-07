@@ -25,9 +25,10 @@ python manage.py runserver
 
 | URL | What it does |
 |---|---|
-| `/` | Peoples grouped by language family, plus A to Z search |
-| `/culture/<slug>/` | One people: names, language, branch, story, narration, art |
-| `/gallery/` | All approved works, filter by theme |
+| `/` | Peoples grouped by language family, with featured cultures and photos |
+| `/culture/<slug>/` | One people: story sections with photos, places, art, sources |
+| `/gallery/` | All approved works and culture photos, filter by theme |
+| `/quiz/` | Random 5 question rounds for 1 to 4 players, including regional flags |
 | `/submit/` | Submission form (image, audio, video, or image plus audio) |
 | `/slideshow/` | Full-screen projector loop; waits for audio and video to finish |
 
@@ -65,3 +66,9 @@ Glottolog; Oxford Handbook of Ethiopian Languages; Britannica, "Ethiopia: Ethnic
   download Manrope and Noto Sans Ethiopic into `static/` if you want them offline.
 - Run on your laptop, connect the projector, open `/slideshow/`.
 - For phones via QR code, visitors must be on the same network, or deploy (PythonAnywhere free tier works).
+
+## Photos
+
+Culture photos are linked from Wikimedia Commons and Flickr (found through Openverse), never copied.
+Each one is credited with its author and license under the image. A few are non-commercial
+(CC BY-NC), which is fine for this exhibition but not for selling prints.
