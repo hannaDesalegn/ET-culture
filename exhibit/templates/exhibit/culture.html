@@ -13,7 +13,7 @@
 {% if culture.featured %}
   {% if cover %}
   <figure class="cover" style="margin:0">
-    <img src="{{ cover.large }}" alt="{{ cover.caption }}" data-zoom="{{ cover.large }}" data-caption="{{ cover.caption }}. {{ cover.credit }}">
+    <img src="{{ cover.large }}" alt="{{ cover.caption }}" fetchpriority="high" data-zoom="{{ cover.large }}" data-caption="{{ cover.caption }}. {{ cover.credit }}">
     <figcaption>{{ cover.caption }}. <a href="{{ cover.page_url }}" target="_blank" rel="noopener">{{ cover.credit }}</a></figcaption>
   </figure>
   {% endif %}
