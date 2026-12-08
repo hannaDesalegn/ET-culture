@@ -3,43 +3,9 @@ from django.utils.html import format_html
 
 from django.db.models import Count
 
-from .models import Branch, Contest, Culture, CulturePhoto, LanguageFamily, MediaItem, Nominee, Theme, Vote
+from django.contrib.auth.models import Group
 
-
-@admin.register(LanguageFamily)
-class LanguageFamilyAdmin(admin.ModelAdmin):
-    list_display = ["name", "order"]
-
-
-@admin.register(Branch)
-class BranchAdmin(admin.ModelAdmin):
-    list_display = ["name", "family", "order"]
-    list_filter = ["family"]
-
-
-class CulturePhotoInline(admin.TabularInline):
-    model = CulturePhoto
-    extra = 0
-
-
-@admin.register(Culture)
-class CultureAdmin(admin.ModelAdmin):
-    inlines = [CulturePhotoInline]
-    list_display = ["name", "self_name", "amharic_name", "branch", "featured", "needs_review"]
-    list_filter = ["branch", "featured", "needs_review"]
-    list_editable = ["featured", "needs_review"]
-    search_fields = ["name", "self_name", "amharic_name", "language"]
-    fieldsets = [
-        ("Identity", {"fields": ["name", "self_name", "amharic_name", "language", "branch"]}),
-        ("Featured", {"fields": ["featured", "order", "hook", "recognition"]}),
-        ("Content", {"fields": ["summary", "traditions", "festivals", "food", "clothing", "music", "farming", "places_title", "places_intro", "extra_sections", "narration", "source_links"]}),
-        ("Accuracy (admin only)", {"fields": ["sources", "needs_review", "review_note"]}),
-    ]
-
-
-@admin.register(Theme)
-class ThemeAdmin(admin.ModelAdmin):
-    list_display = ["name"]
+from .models import Contest, MediaItem, Nominee
 
 
 @admin.action(description="Approve selected")
@@ -110,11 +76,6 @@ class NomineeAdmin(admin.ModelAdmin):
         return ""
 
 
-@admin.register(Vote)
-class VoteAdmin(admin.ModelAdmin):
-    list_display = ["nominee", "ip", "created_at", "updated_at"]
-    list_filter = ["nominee"]
-    readonly_fields = ["nominee", "voter", "ip", "created_at", "updated_at"]
-
-    def has_add_permission(self, request):
-        return False
+# Coordinators only need the contest, nominees, submissions and user logins.
+# Cultures, families, branches and themes come from code (seed_cultures).
+admin.site.unregister(Group)
