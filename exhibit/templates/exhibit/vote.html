@@ -1,0 +1,45 @@
+{% extends "exhibit/base.html" %}
+{% block title %}{{ contest.title }}, Culture by Art{% endblock %}
+{% block content %}
+<section class="vote-head">
+  <h1>{{ contest.title }}</h1>
+  {% if contest.intro %}<p>{{ contest.intro }}</p>{% endif %}
+  <p class="vote-status">
+    {% if contest.voting_open %}Voting is open. One vote per phone, and you can change it until voting closes.{% else %}Voting is not open yet.{% endif %}
+  </p>
+  {% if contest.nominations_open %}<a class="btn" href="{% url 'exhibit:nominate' %}">Nominate someone</a>{% endif %}
+</section>
+
+{% if flash == "ok" %}<p class="flash" role="status">Your vote is in. Tap another outfit to move it.</p>
+{% elif flash == "closed" %}<p class="flash" role="status">Voting is closed right now.</p>
+{% elif flash == "busy" %}<p class="flash" role="status">Too many votes from this network just now. Try again in a few minutes.</p>{% endif %}
+
+{% if nominees %}
+<div class="nominees">
+  {% for n in nominees %}
+  <article class="nominee{% if n.pk == mine %} is-mine{% endif %}" id="n{{ n.pk }}">
+    <img src="{{ n.photo.url }}" alt="{{ n.name }}{% if n.outfit %} wearing {{ n.outfit }}{% endif %}" loading="lazy" data-zoom="{{ n.photo.url }}" data-caption="{{ n.name }}{% if n.outfit %}, {{ n.outfit }}{% endif %}">
+    <div class="nominee-body">
+      <h2>{{ n.name }}</h2>
+      {% if n.outfit or n.culture %}<p>{{ n.outfit }}{% if n.outfit and n.culture %}, {% endif %}{% if n.culture %}<a href="{{ n.culture.get_absolute_url }}">{{ n.culture.display_name }}</a>{% endif %}</p>{% endif %}
+      {% if contest.show_counts %}
+      <div class="tally" aria-label="{{ n.vote_count }} vote{{ n.vote_count|pluralize }}">
+        <span class="bar"><i style="width: {% if total %}{% widthratio n.vote_count total 100 %}{% else %}0{% endif %}%"></i></span>
+        <span>{{ n.vote_count }} vote{{ n.vote_count|pluralize }}</span>
+      </div>
+      {% endif %}
+      {% if contest.voting_open %}
+      <form method="post" action="{% url 'exhibit:cast_vote' n.pk %}">
+        {% csrf_token %}
+        {% if n.pk == mine %}<button type="button" class="btn is-voted" disabled>Your vote</button>
+        {% else %}<button type="submit" class="btn">{% if mine %}Move my vote here{% else %}Vote{% endif %}</button>{% endif %}
+      </form>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">No nominees yet.{% if contest.nominations_open %} Be the first to <a href="{% url 'exhibit:nominate' %}">nominate someone</a>.{% endif %}</div>
+{% endif %}
+{% endblock %}

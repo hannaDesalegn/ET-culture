@@ -12,4 +12,8 @@ urlpatterns = [
     path("submit/", views.submit, name="submit"),
     path("submit/thanks/", views.thanks, name="thanks"),
     path("slideshow/", views.slideshow, name="slideshow"),
+    path("vote/", views.vote, name="vote"),
+    path("vote/<int:pk>/", views.cast_vote, name="cast_vote"),
+    path("vote/nominate/", views.nominate, name="nominate"),
+    path("vote/board/", views.vote_board, name="vote_board"),
 ]

@@ -1,11 +1,16 @@
 import random
+import secrets
+from datetime import timedelta
 
 from django.db.models import Count, Prefetch, Q
+from django.conf import settings
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 
-from .forms import SubmissionForm
+from .forms import NominationForm, SubmissionForm
 from . import quiz_data
-from .models import Branch, Culture, CulturePhoto, LanguageFamily, MediaItem, Theme
+from .models import Branch, Contest, Culture, CulturePhoto, LanguageFamily, MediaItem, Nominee, Theme, Vote
 
 
 def approved_media():
@@ -135,3 +140,75 @@ def slideshow(request):
         })
     random.shuffle(slides)
     return render(request, "exhibit/slideshow.html", {"slides": slides})
+
+
+# Best-outfit vote ---------------------------------------------------------
+
+VOTER_COOKIE = "voter"
+VOTES_PER_IP_PER_10_MIN = 150  # loose: a whole campus can share one IP
+
+
+def client_ip(request):
+    fwd = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    return (fwd.split(",")[0].strip() or request.META.get("REMOTE_ADDR")) or None
+
+
+def voter_token(request):
+    return request.get_signed_cookie(VOTER_COOKIE, default=None, salt="vote")
+
+
+def approved_nominees():
+    return (Nominee.objects.filter(status=Nominee.APPROVED)
+            .select_related("culture").annotate(vote_count=Count("votes")))
+
+
+def vote(request):
+    contest = Contest.current()
+    token = voter_token(request)
+    mine = Vote.objects.filter(voter=token).values_list("nominee_id", flat=True).first() if token else None
+    nominees = list(approved_nominees())
+    total = sum(n.vote_count for n in nominees)
+    return render(request, "exhibit/vote.html", {
+        "contest": contest, "nominees": nominees, "mine": mine, "total": total,
+        "flash": request.GET.get("done"),
+    })
+
+
+@require_POST
+def cast_vote(request, pk):
+    contest = Contest.current()
+    if not contest.voting_open:
+        return redirect("/vote/?done=closed")
+    nominee = get_object_or_404(Nominee, pk=pk, status=Nominee.APPROVED)
+    ip = client_ip(request)
+    token = voter_token(request)
+    is_new = not (token and Vote.objects.filter(voter=token).exists())
+    if is_new and ip:
+        since = timezone.now() - timedelta(minutes=10)
+        if Vote.objects.filter(ip=ip, created_at__gte=since).count() >= VOTES_PER_IP_PER_10_MIN:
+            return redirect("/vote/?done=busy")
+    token = token or secrets.token_hex(16)
+    Vote.objects.update_or_create(voter=token, defaults={"nominee": nominee, "ip": ip})
+    response = redirect(f"/vote/?done=ok#n{nominee.pk}")
+    response.set_signed_cookie(VOTER_COOKIE, token, salt="vote", max_age=60 * 60 * 24 * 30,
+                               httponly=True, samesite="Lax", secure=not settings.DEBUG)
+    return response
+
+
+def nominate(request):
+    contest = Contest.current()
+    form = NominationForm(request.POST or None, request.FILES or None)
+    if request.method == "POST" and contest.nominations_open and form.is_valid():
+        form.save()
+        return render(request, "exhibit/nominate.html", {"contest": contest, "done": True})
+    return render(request, "exhibit/nominate.html", {"contest": contest, "form": form})
+
+
+def vote_board(request):
+    contest = Contest.current()
+    nominees = sorted(approved_nominees(), key=lambda n: -n.vote_count)
+    show = contest.show_counts or request.user.is_staff
+    return render(request, "exhibit/vote_board.html", {
+        "contest": contest, "nominees": nominees, "show": show,
+        "total": sum(n.vote_count for n in nominees),
+    })

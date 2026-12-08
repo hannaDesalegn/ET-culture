@@ -1,0 +1,34 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="10">
+  <title>{{ contest.title }}, live</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'exhibit/site.css' %}">
+</head>
+<body class="board-page">
+  <header class="board-head">
+    <h1>{{ contest.title }}</h1>
+    <p>Vote on your phone at <strong>{{ request.get_host }}/vote</strong></p>
+  </header>
+  {% if nominees %}
+  <ol class="board-list">
+    {% for n in nominees|slice:":8" %}
+    <li>
+      <img src="{{ n.photo.url }}" alt="">
+      <div>
+        <h2>{{ n.name }}</h2>
+        {% if n.outfit %}<p>{{ n.outfit }}</p>{% endif %}
+        {% if show %}<span class="bar"><i style="width: {% if total %}{% widthratio n.vote_count total 100 %}{% else %}0{% endif %}%"></i></span>{% endif %}
+      </div>
+      {% if show %}<span class="count">{{ n.vote_count }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="board-empty">Nominations are coming in.</p>
+  {% endif %}
+</body>
+</html>

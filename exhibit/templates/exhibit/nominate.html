@@ -1,0 +1,36 @@
+{% extends "exhibit/base.html" %}
+{% block title %}Nominate an outfit, Culture by Art{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  {% if done %}
+  <h1>Thank you</h1>
+  <p>Coordinators will check the nomination. Once approved, it appears on the vote page.</p>
+  <p style="margin-top:24px"><a class="btn" href="{% url 'exhibit:vote' %}">Back to the vote</a></p>
+  {% elif not contest.nominations_open %}
+  <h1>Nominations are closed</h1>
+  <p>You can still vote for the outfits already nominated.</p>
+  <p style="margin-top:24px"><a class="btn" href="{% url 'exhibit:vote' %}">Go to the vote</a></p>
+  {% else %}
+  <h1>Nominate an outfit</h1>
+  <p>Spotted someone wearing an outfit that celebrates an Ethiopian culture? Ask them first, take a photo of the full outfit, and send it here. Coordinators approve every nomination before it appears.</p>
+  <form class="submit" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+    <fieldset>
+      <legend>The nominee</legend>
+      {% include "exhibit/_field.html" with f=form.name %}
+      {% include "exhibit/_field.html" with f=form.photo %}
+      {% include "exhibit/_field.html" with f=form.outfit %}
+      {% include "exhibit/_field.html" with f=form.culture %}
+    </fieldset>
+    <fieldset>
+      <legend>About you</legend>
+      {% include "exhibit/_field.html" with f=form.nominated_by %}
+      {% include "exhibit/_field.html" with f=form.contact %}
+      {% include "exhibit/_field.html" with f=form.consent %}
+    </fieldset>
+    <div><button class="btn" type="submit">Send nomination</button></div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
