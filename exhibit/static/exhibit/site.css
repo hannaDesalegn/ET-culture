@@ -320,3 +320,24 @@ input[type=file] { font: inherit; font-size: 14px; padding: 12px; background: va
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   main { padding-bottom: 48px; }
 }
+
+/* Phones: shorter hero and a compact two-column featured grid */
+@media (max-width: 700px) {
+  .hero { padding: 8px 0 40px; gap: 24px; }
+  .hero h1 + p { font-size: 16px; margin-top: 14px; }
+  .hero .actions { margin-top: 22px; }
+  .hero img { aspect-ratio: 16 / 10; }
+  .section { margin-top: 64px; }
+  .section-head { margin-bottom: 20px; }
+  .mosaic { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .feature.big { grid-column: span 2; }
+  .feature img { aspect-ratio: 4 / 5; }
+  .feature.big img { aspect-ratio: 16 / 10; }
+  .feature .body { padding: 12px 14px 14px; gap: 2px; }
+  .feature h3 { font-size: 17px; }
+  .feature .name { flex-wrap: wrap; gap: 2px 8px; }
+  .feature .name .am { font-size: 13px; }
+  .feature p { display: none; }
+  .feature.big p { display: block; font-size: 14px; }
+  .feature.big h3 { font-size: 20px; }
+}
