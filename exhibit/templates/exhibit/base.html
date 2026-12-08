@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'exhibit/site.css' %}?v={{ asset_version }}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'exhibit/mark.svg' %}?v={{ asset_version }}">
 </head>
 <body>
   <header class="site-head">
     <div class="wrap">
-      <a class="brand" href="{% url 'exhibit:home' %}"><span class="brand-mark" aria-hidden="true"></span>Culture by Art <span class="am">ባህል በጥበብ</span></a>
+      <a class="brand" href="{% url 'exhibit:home' %}"><img class="brand-mark" src="{% static 'exhibit/mark.svg' %}?v={{ asset_version }}" width="32" height="32" alt="">Culture by Art <span class="am">ባህል በጥበብ</span></a>
       <nav class="nav" aria-label="Main">
         {% with name=request.resolver_match.url_name %}
         <a href="{% url 'exhibit:home' %}" {% if name == 'home' or name == 'culture' %}aria-current="page"{% endif %}>Cultures</a>

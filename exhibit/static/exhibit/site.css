@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; }
 .site-head { padding: 20px 0; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .brand { text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 17px; }
-.brand-mark { width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(var(--teal) 0 25%, var(--sage) 0 50%, var(--teal-deep) 0 75%, var(--sage-deep) 0); }
+.brand-mark { width: 32px; height: 32px; flex: none; }
 .brand .am { color: var(--ink-soft); font-size: 14px; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
 .nav a { text-decoration: none; padding: 8px 14px; border-radius: 999px; color: var(--ink-soft); transition: background .25s var(--ease), color .25s var(--ease); }
