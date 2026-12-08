@@ -27,12 +27,12 @@
         <form method="post" action="{% url 'exhibit:cast_vote' n.pk %}" class="heart-form">
           {% csrf_token %}
           <button type="submit" class="heart" aria-pressed="{% if n.pk == mine %}true{% else %}false{% endif %}" aria-label="Give your heart to {{ n.name }}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
             {% if contest.show_counts %}<span class="count" data-id="{{ n.pk }}">{{ n.vote_count }}</span>{% endif %}
           </button>
         </form>
         {% elif contest.show_counts and n.vote_count %}
-        <span class="heart static"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="count">{{ n.vote_count }}</span></span>
+        <span class="heart static"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="count">{{ n.vote_count }}</span></span>
         {% endif %}
       </div>
       {% if n.outfit or n.culture %}<p>{{ n.outfit }}{% if n.outfit and n.culture %}, {% endif %}{% if n.culture %}<a href="{{ n.culture.get_absolute_url }}">{{ n.culture.display_name }}</a>{% endif %}</p>{% endif %}
