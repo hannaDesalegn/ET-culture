@@ -116,12 +116,15 @@ class NominationForm(forms.ModelForm):
         model = Nominee
         fields = ["name", "photo", "outfit", "culture", "nominated_by", "contact", "consent"]
         labels = {
-            "name": "Nominee's name",
+            "name": "Nominee's name or username",
             "outfit": "What they are wearing",
             "nominated_by": "Your name",
             "contact": "Your phone or email",
         }
-        help_texts = {"contact": "Only coordinators see this, in case they need to check the nomination."}
+        help_texts = {
+            "name": "For example Selam or @selam.t, exactly as it should appear",
+            "contact": "Only coordinators see this, in case they need to check the nomination.",
+        }
 
     def clean_photo(self):
         photo = self.cleaned_data["photo"]
