@@ -166,6 +166,17 @@ class ExhibitTests(TestCase):
         self.assertNotIn("Previous", html)
         self.assertIn("Other Cushitic peoples", html)
 
+    def test_quiz_links_hidden_by_default(self):
+        quiz_url = reverse("exhibit:quiz")
+        for url in [reverse("exhibit:home"), Culture.objects.get(name="Konso").get_absolute_url()]:
+            html = self.client.get(url).content.decode()
+            self.assertNotIn(f'href="{quiz_url}"', html, url)
+
+    def test_quiz_links_shown_when_enabled(self):
+        with self.settings(SHOW_QUIZ=True):
+            html = self.client.get(reverse("exhibit:home")).content.decode()
+        self.assertIn(f'href="{reverse("exhibit:quiz")}"', html)
+
     def test_quiz_bank_is_valid_and_has_flags(self):
         import json, re
         html = self.client.get(reverse("exhibit:quiz")).content.decode()
