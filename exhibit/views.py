@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from django.db.models import Count, Prefetch, Q
 from django.conf import settings
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -174,11 +175,24 @@ def vote(request):
     })
 
 
+def vote_counts(contest):
+    if not contest.show_counts:
+        return {}
+    return {str(n.pk): n.vote_count for n in approved_nominees()}
+
+
 @require_POST
 def cast_vote(request, pk):
     contest = Contest.current()
+    wants_json = request.headers.get("X-Requested-With") == "fetch"
+
+    def refuse(reason):
+        if wants_json:
+            return JsonResponse({"ok": False, "reason": reason}, status=409)
+        return redirect(f"/vote/?done={reason}")
+
     if not contest.voting_open:
-        return redirect("/vote/?done=closed")
+        return refuse("closed")
     nominee = get_object_or_404(Nominee, pk=pk, status=Nominee.APPROVED)
     ip = client_ip(request)
     token = voter_token(request)
@@ -186,10 +200,14 @@ def cast_vote(request, pk):
     if is_new and ip:
         since = timezone.now() - timedelta(minutes=10)
         if Vote.objects.filter(ip=ip, created_at__gte=since).count() >= VOTES_PER_IP_PER_10_MIN:
-            return redirect("/vote/?done=busy")
+            return refuse("busy")
     token = token or secrets.token_hex(16)
     Vote.objects.update_or_create(voter=token, defaults={"nominee": nominee, "ip": ip})
-    response = redirect(f"/vote/?done=ok#n{nominee.pk}")
+    if wants_json:
+        response = JsonResponse({"ok": True, "mine": nominee.pk, "name": nominee.name,
+                                 "counts": vote_counts(contest)})
+    else:
+        response = redirect(f"/vote/?done=ok#n{nominee.pk}")
     response.set_signed_cookie(VOTER_COOKIE, token, salt="vote", max_age=60 * 60 * 24 * 30,
                                httponly=True, samesite="Lax", secure=not settings.DEBUG)
     return response

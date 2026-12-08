@@ -4,13 +4,14 @@
 <section class="vote-head">
   <h1>{{ contest.title }}</h1>
   {% if contest.intro %}<p>{{ contest.intro }}</p>{% endif %}
-  <p class="vote-status">
-    {% if contest.voting_open %}Voting is open. One vote per phone, and you can change it until voting closes.{% else %}Voting is not open yet.{% endif %}
-  </p>
-  {% if contest.nominations_open %}<a class="btn" href="{% url 'exhibit:nominate' %}">Nominate someone</a>{% endif %}
+  <div class="vote-meta">
+    <span class="pill{% if contest.voting_open %} is-open{% endif %}">{% if contest.voting_open %}Voting is open{% else %}Voting opens at the exhibition{% endif %}</span>
+    {% if contest.voting_open %}<span class="soft">One heart per phone. Tap another to move it.</span>{% endif %}
+  </div>
+  {% if contest.nominations_open %}<a class="btn quiet" href="{% url 'exhibit:nominate' %}">Nominate someone</a>{% endif %}
 </section>
 
-{% if flash == "ok" %}<p class="flash" role="status">Your vote is in. Tap another outfit to move it.</p>
+{% if flash == "ok" %}<p class="flash" role="status">Your heart is in. Tap another to move it.</p>
 {% elif flash == "closed" %}<p class="flash" role="status">Voting is closed right now.</p>
 {% elif flash == "busy" %}<p class="flash" role="status">Too many votes from this network just now. Try again in a few minutes.</p>{% endif %}
 
@@ -20,26 +21,61 @@
   <article class="nominee{% if n.pk == mine %} is-mine{% endif %}" id="n{{ n.pk }}">
     <img src="{{ n.photo.url }}" alt="{{ n.name }}{% if n.outfit %} wearing {{ n.outfit }}{% endif %}" loading="lazy" data-zoom="{{ n.photo.url }}" data-caption="{{ n.name }}{% if n.outfit %}, {{ n.outfit }}{% endif %}">
     <div class="nominee-body">
-      <h2>{{ n.name }}</h2>
-      {% if n.outfit or n.culture %}<p>{{ n.outfit }}{% if n.outfit and n.culture %}, {% endif %}{% if n.culture %}<a href="{{ n.culture.get_absolute_url }}">{{ n.culture.display_name }}</a>{% endif %}</p>{% endif %}
-      {% if contest.show_counts %}
-      <div class="tally" aria-label="{{ n.vote_count }} vote{{ n.vote_count|pluralize }}">
-        <span class="bar"><i style="width: {% if total %}{% widthratio n.vote_count total 100 %}{% else %}0{% endif %}%"></i></span>
-        <span>{{ n.vote_count }} vote{{ n.vote_count|pluralize }}</span>
+      <div class="nominee-row">
+        <h2>{{ n.name }}</h2>
+        {% if contest.voting_open %}
+        <form method="post" action="{% url 'exhibit:cast_vote' n.pk %}" class="heart-form">
+          {% csrf_token %}
+          <button type="submit" class="heart" aria-pressed="{% if n.pk == mine %}true{% else %}false{% endif %}" aria-label="Give your heart to {{ n.name }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            {% if contest.show_counts %}<span class="count" data-id="{{ n.pk }}">{{ n.vote_count }}</span>{% endif %}
+          </button>
+        </form>
+        {% elif contest.show_counts and n.vote_count %}
+        <span class="heart static"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="count">{{ n.vote_count }}</span></span>
+        {% endif %}
       </div>
-      {% endif %}
-      {% if contest.voting_open %}
-      <form method="post" action="{% url 'exhibit:cast_vote' n.pk %}">
-        {% csrf_token %}
-        {% if n.pk == mine %}<button type="button" class="btn is-voted" disabled>Your vote</button>
-        {% else %}<button type="submit" class="btn">{% if mine %}Move vote{% else %}Vote{% endif %}</button>{% endif %}
-      </form>
-      {% endif %}
+      {% if n.outfit or n.culture %}<p>{{ n.outfit }}{% if n.outfit and n.culture %}, {% endif %}{% if n.culture %}<a href="{{ n.culture.get_absolute_url }}">{{ n.culture.display_name }}</a>{% endif %}</p>{% endif %}
     </div>
   </article>
   {% endfor %}
 </div>
+<p class="toast" id="vote-toast" role="status" aria-live="polite" hidden></p>
 {% else %}
 <div class="empty">No nominees yet.{% if contest.nominations_open %} Be the first to <a href="{% url 'exhibit:nominate' %}">nominate someone</a>.{% endif %}</div>
 {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const toast = document.getElementById('vote-toast');
+  let timer;
+  const say = msg => { if (!toast) return; toast.textContent = msg; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => toast.hidden = true, 2600); };
+  document.querySelectorAll('.heart-form').forEach(form => {
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('.heart');
+      if (btn.getAttribute('aria-pressed') === 'true') { say('This one already has your heart.'); return; }
+      btn.disabled = true;
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'fetch' } });
+        const data = await r.json();
+        if (!data.ok) { say(data.reason === 'busy' ? 'Too many votes from this network. Try again in a few minutes.' : 'Voting is closed right now.'); return; }
+        document.querySelectorAll('.nominee').forEach(card => {
+          const mine = card.id === 'n' + data.mine;
+          card.classList.toggle('is-mine', mine);
+          const h = card.querySelector('.heart'); if (h) h.setAttribute('aria-pressed', mine);
+        });
+        for (const [id, n] of Object.entries(data.counts)) {
+          const c = document.querySelector('.count[data-id="' + id + '"]'); if (c) c.textContent = n;
+        }
+        btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+        say('Your heart went to ' + data.name + '.');
+      } catch (err) { form.submit(); }
+      finally { btn.disabled = false; }
+    });
+  });
+})();
+</script>
 {% endblock %}

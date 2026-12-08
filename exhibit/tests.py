@@ -249,11 +249,24 @@ class OutfitVoteTests(TestCase):
         self.assertEqual(Vote.objects.count(), 1)
         self.assertEqual(Vote.objects.get().nominee, self.b)
         html = self.client.get(reverse("exhibit:vote")).content.decode()
-        self.assertIn("Your vote", html)
+        self.assertIn(f'id="n{self.b.pk}"', html)
+        self.assertIn('aria-pressed="true" aria-label="Give your heart to Abel"', html)
         # a second phone adds a second vote
         other = self.client_class()
         other.post(reverse("exhibit:cast_vote", args=[self.b.pk]))
         self.assertEqual(Vote.objects.filter(nominee=self.b).count(), 2)
+
+    def test_heart_answers_with_json_counts(self):
+        self.open_voting()
+        r = self.client.post(reverse("exhibit:cast_vote", args=[self.a.pk]), HTTP_X_REQUESTED_WITH="fetch")
+        data = r.json()
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["mine"], self.a.pk)
+        self.assertEqual(data["counts"][str(self.a.pk)], 1)
+        self.contest.voting_open = False
+        self.contest.save()
+        r = self.client.post(reverse("exhibit:cast_vote", args=[self.b.pk]), HTTP_X_REQUESTED_WITH="fetch")
+        self.assertEqual(r.json(), {"ok": False, "reason": "closed"})
 
     def test_cannot_vote_for_pending_nominee(self):
         from .models import Nominee, Vote

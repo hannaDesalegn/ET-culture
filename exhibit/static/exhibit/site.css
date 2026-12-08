@@ -424,3 +424,28 @@ details.branch-col > summary h3 { position: relative; }
 .board-list .count { font-size: 40px; font-weight: 500; color: var(--teal-deep); }
 .board-list .bar { background: var(--paper); height: 8px; }
 .board-empty { font-size: 24px; color: var(--ink-soft); }
+
+/* Awards: heart voting */
+.vote-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; background: var(--paper-2); font-size: 14px; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-soft); opacity: .5; }
+.pill.is-open { background: var(--sage); }
+.pill.is-open::before { background: var(--teal-deep); opacity: 1; }
+.nominee-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.nominee-row h2 { overflow-wrap: anywhere; }
+.heart-form { margin: 0; flex: none; }
+.heart { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 4px; font: inherit; font-size: 15px; color: var(--ink-soft); cursor: pointer; border-radius: 999px; }
+.heart svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: transform .2s var(--ease), fill .2s var(--ease); }
+.heart:hover svg { transform: scale(1.08); }
+.heart[aria-pressed="true"] { color: var(--teal-deep); }
+.heart[aria-pressed="true"] svg { fill: var(--teal-deep); }
+.heart.static { cursor: default; }
+.heart.pop svg { animation: heart-pop .45s var(--ease); }
+@keyframes heart-pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.nominee.is-mine { box-shadow: 0 0 0 2px var(--teal-deep); }
+.toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; z-index: 30; background: var(--ink); color: var(--paper-2); padding: 10px 18px; border-radius: 999px; font-size: 14px; box-shadow: 0 10px 30px -12px rgba(0,0,0,.4); }
+@media (max-width: 700px) {
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)); max-width: 90vw; text-align: center; }
+  .heart svg { width: 24px; height: 24px; }
+  .heart { font-size: 14px; padding: 4px 2px; }
+}
