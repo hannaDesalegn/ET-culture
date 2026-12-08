@@ -22,7 +22,7 @@
     <img src="{{ n.photo.url }}" alt="{{ n.name }}{% if n.outfit %} wearing {{ n.outfit }}{% endif %}" loading="lazy" data-zoom="{{ n.photo.url }}" data-caption="{{ n.name }}{% if n.outfit %}, {{ n.outfit }}{% endif %}">
     <div class="nominee-body">
       <div class="nominee-row">
-        <h2>{{ n.name }}</h2>
+        <h2 title="{{ n.name }}">{{ n.name }}</h2>
         {% if contest.voting_open %}
         <form method="post" action="{% url 'exhibit:cast_vote' n.pk %}" class="heart-form">
           {% csrf_token %}

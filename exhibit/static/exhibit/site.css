@@ -432,7 +432,7 @@ details.branch-col > summary h3 { position: relative; }
 .pill.is-open { background: var(--sage); }
 .pill.is-open::before { background: var(--teal-deep); opacity: 1; }
 .nominee-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.nominee-row h2 { overflow-wrap: anywhere; }
+.nominee-row h2 { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .heart-form { margin: 0; flex: none; }
 .heart { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 4px; font: inherit; font-size: 15px; color: var(--ink-soft); cursor: pointer; border-radius: 999px; }
 .heart svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; transition: transform .2s var(--ease), fill .2s var(--ease); }
