@@ -166,6 +166,13 @@ class ExhibitTests(TestCase):
         self.assertNotIn("Previous", html)
         self.assertIn("Other Cushitic peoples", html)
 
+    def test_home_has_people_search_and_tab_bar(self):
+        html = self.client.get(reverse("exhibit:home")).content.decode()
+        self.assertIn('id="people-q"', html)
+        self.assertIn('class="tabbar"', html)
+        self.assertIn('data-names="Gurage', html)
+        self.assertEqual(html.count('<details class="branch-col"'), 4)
+
     def test_quiz_links_hidden_by_default(self):
         quiz_url = reverse("exhibit:quiz")
         for url in [reverse("exhibit:home"), Culture.objects.get(name="Konso").get_absolute_url()]:
