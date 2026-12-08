@@ -63,6 +63,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "exhibit.context_processors.features",
             ],
         },
     },
@@ -139,3 +140,6 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Quiz is hidden from navigation until DJANGO_SHOW_QUIZ=1
+SHOW_QUIZ = os.environ.get("DJANGO_SHOW_QUIZ", "0") == "1"
