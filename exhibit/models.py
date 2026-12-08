@@ -224,8 +224,8 @@ class MediaItem(models.Model):
 class Contest(models.Model):
     """One row the coordinators edit in the admin to run the best-outfit vote."""
 
-    title = models.CharField(max_length=120, default="Best outfit")
-    intro = models.TextField(blank=True, default="Vote for the attendee whose outfit best celebrates an Ethiopian culture.")
+    title = models.CharField(max_length=120, default="Best Cultural Outfit")
+    intro = models.TextField(blank=True, default="Celebrating the attendee whose outfit best honours an Ethiopian culture. Tap the heart on your favourite.")
     nominations_open = models.BooleanField(default=True)
     voting_open = models.BooleanField(default=False)
     show_counts = models.BooleanField(default=True, help_text="Show live vote counts to everyone")
@@ -247,7 +247,7 @@ class Nominee(models.Model):
     PENDING, APPROVED, REJECTED = "pending", "approved", "rejected"
     STATUSES = [(PENDING, "Pending"), (APPROVED, "Approved"), (REJECTED, "Rejected")]
 
-    name = models.CharField(max_length=120, help_text="As it should appear")
+    name = models.CharField(max_length=120, help_text="Name or social username, as it should appear")
     photo = models.ImageField(upload_to="nominees/")
     outfit = models.CharField(max_length=200, blank=True, help_text="What they are wearing, for example Gurage dress")
     culture = models.ForeignKey(Culture, on_delete=models.SET_NULL, null=True, blank=True, related_name="nominees")
