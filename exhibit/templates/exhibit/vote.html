@@ -32,7 +32,7 @@
       <form method="post" action="{% url 'exhibit:cast_vote' n.pk %}">
         {% csrf_token %}
         {% if n.pk == mine %}<button type="button" class="btn is-voted" disabled>Your vote</button>
-        {% else %}<button type="submit" class="btn">{% if mine %}Move my vote here{% else %}Vote{% endif %}</button>{% endif %}
+        {% else %}<button type="submit" class="btn">{% if mine %}Move vote{% else %}Vote{% endif %}</button>{% endif %}
       </form>
       {% endif %}
     </div>
