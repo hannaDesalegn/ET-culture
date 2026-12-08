@@ -46,38 +46,45 @@
       <p>{{ culture_count }} entries from the 2007 national census list. Highlighted names have a full page.</p>
     </div>
   </div>
+  <div class="people-search">
+    <label for="people-q" class="sr">Search for a people</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="people-q" placeholder="Search, for example Gurage or ጉራጌ" autocomplete="off">
+  </div>
+  <p class="note" id="people-none" hidden>No people with that name on the list.</p>
   <div class="families">
     {% for family in families %}
-    <div class="reveal">
+    <div class="reveal family">
       <div class="family-label"><strong>{{ family.name }}</strong></div>
       {% if forloop.first %}
       <div class="branch-cols">
         {% for branch in family.branches.all %}
-        <div class="branch-col">
-          <h3>{{ branch.name }} <span>{{ branch.cultures.all|length }}</span></h3>
+        <details class="branch-col" open>
+          <summary><h3>{{ branch.name }} <span>{{ branch.cultures.all|length }}</span></h3></summary>
           <p>{{ branch.short_intro }}</p>
           <div class="names">
-            {% for c in branch.cultures.all %}<a href="{{ c.get_absolute_url }}"{% if c.featured %} class="is-featured"{% endif %}>{{ c.display_name }}</a>{% endfor %}
+            {% for c in branch.cultures.all %}<a href="{{ c.get_absolute_url }}" data-names="{{ c.display_name }} {{ c.name }} {{ c.amharic_name }}"{% if c.featured %} class="is-featured"{% endif %}>{{ c.display_name }}</a>{% endfor %}
           </div>
-        </div>
+        </details>
         {% endfor %}
       </div>
       {% else %}
-      <div class="branch-col">
+      <details class="branch-col" open>
+        <summary><h3>Surmic, Nilotic, Koman and others</h3></summary>
         <p>Spoken mostly in the western and southwestern lowlands.</p>
         {% for branch in family.groups %}
         <p class="sub">{{ branch.name }}</p>
         <div class="names">
-          {% for c in branch.cultures.all %}<a href="{{ c.get_absolute_url }}"{% if c.featured %} class="is-featured"{% endif %}>{{ c.display_name }}</a>{% endfor %}
+          {% for c in branch.cultures.all %}<a href="{{ c.get_absolute_url }}" data-names="{{ c.display_name }} {{ c.name }} {{ c.amharic_name }}"{% if c.featured %} class="is-featured"{% endif %}>{{ c.display_name }}</a>{% endfor %}
         </div>
         {% endfor %}
         {% if family.singles %}
         <p class="sub">Languages that form their own small groups</p>
         <div class="names">
-          {% for c in family.singles %}<a href="{{ c.get_absolute_url }}">{{ c.display_name }}</a>{% endfor %}
+          {% for c in family.singles %}<a href="{{ c.get_absolute_url }}" data-names="{{ c.display_name }} {{ c.name }} {{ c.amharic_name }}">{{ c.display_name }}</a>{% endfor %}
         </div>
         {% endif %}
-      </div>
+      </details>
       {% endif %}
     </div>
     {% endfor %}
@@ -101,4 +108,38 @@
   <div class="grid">{% for item in recent %}{% include "exhibit/_card.html" with show_culture=True %}{% endfor %}</div>
 </section>
 {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const q = document.getElementById('people-q'); if (!q) return;
+  const branches = [...document.querySelectorAll('#families details.branch-col')];
+  const none = document.getElementById('people-none');
+  // On phones, start with branches folded so the list is short
+  const phone = matchMedia('(max-width: 700px)');
+  if (phone.matches) branches.forEach(d => d.open = false);
+  // On wider screens every branch stays open, so the summary does not fold it
+  branches.forEach(d => d.querySelector('summary').addEventListener('click', e => { if (!phone.matches) e.preventDefault(); }));
+  const initial = branches.map(d => d.open);
+  q.addEventListener('input', () => {
+    const term = q.value.trim().toLowerCase();
+    let found = 0;
+    branches.forEach((d, i) => {
+      let hits = 0;
+      d.querySelectorAll('.names a').forEach(a => {
+        const ok = !term || a.dataset.names.toLowerCase().includes(term);
+        a.hidden = !ok; if (ok) hits++;
+      });
+      d.querySelectorAll('.names').forEach(n => n.hidden = term && !n.querySelector('a:not([hidden])'));
+      d.querySelectorAll('.sub').forEach(s => { const n = s.nextElementSibling; s.hidden = n && n.hidden; });
+      d.hidden = term && !hits;
+      d.open = term ? hits > 0 : initial[i];
+      found += hits;
+    });
+    document.querySelectorAll('#families .family').forEach(f => f.hidden = term && !f.querySelector('details:not([hidden])'));
+    none.hidden = !term || found > 0;
+  });
+})();
+</script>
 {% endblock %}
