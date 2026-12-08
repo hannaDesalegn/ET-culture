@@ -194,3 +194,79 @@ class ExhibitTests(TestCase):
             self.assertIn(q["answer"], q["options"])
             self.assertEqual(len(set(q["options"])), 4)
         self.assertTrue(any(q.get("image") for q in bank))
+
+
+def phone_photo():
+    """A big JPEG with a GPS tag in its EXIF, like a phone photo."""
+    img = Image.new("RGB", (3000, 4000), (120, 90, 60))
+    exif = Image.Exif()
+    exif[0x8825] = {2: (9.0, 1.0, 0.0)}  # GPSInfo
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", exif=exif)
+    return SimpleUploadedFile("IMG_1234.jpg", buf.getvalue(), content_type="image/jpeg")
+
+
+@override_settings(MEDIA_ROOT=TMP_MEDIA)
+class OutfitVoteTests(TestCase):
+    def setUp(self):
+        from .models import Contest, Nominee
+        self.contest = Contest.current()
+        self.a = Nominee.objects.create(name="Selam", photo=png("a.png"), consent=True, status=Nominee.APPROVED)
+        self.b = Nominee.objects.create(name="Abel", photo=png("b.png"), consent=True, status=Nominee.APPROVED)
+
+    def open_voting(self):
+        self.contest.voting_open = True
+        self.contest.save()
+
+    def test_nomination_is_pending_resized_and_stripped(self):
+        from .models import Nominee
+        r = self.client.post(reverse("exhibit:nominate"), {
+            "name": "Hirut", "photo": phone_photo(), "outfit": "Habesha kemis", "consent": "on",
+        })
+        self.assertContains(r, "Thank you")
+        n = Nominee.objects.get(name="Hirut")
+        self.assertEqual(n.status, Nominee.PENDING)
+        with Image.open(n.photo.path) as img:
+            self.assertLessEqual(max(img.size), 1600)
+            self.assertNotIn(0x8825, img.getexif())
+        self.assertNotContains(self.client.get(reverse("exhibit:vote")), "Hirut")
+
+    def test_nomination_needs_consent(self):
+        r = self.client.post(reverse("exhibit:nominate"), {"name": "X", "photo": phone_photo()})
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, "Thank you")
+
+    def test_vote_closed_by_default(self):
+        from .models import Vote
+        self.client.post(reverse("exhibit:cast_vote", args=[self.a.pk]))
+        self.assertEqual(Vote.objects.count(), 0)
+
+    def test_one_vote_per_phone_and_it_can_move(self):
+        from .models import Vote
+        self.open_voting()
+        self.client.post(reverse("exhibit:cast_vote", args=[self.a.pk]))
+        self.client.post(reverse("exhibit:cast_vote", args=[self.b.pk]))
+        self.assertEqual(Vote.objects.count(), 1)
+        self.assertEqual(Vote.objects.get().nominee, self.b)
+        html = self.client.get(reverse("exhibit:vote")).content.decode()
+        self.assertIn("Your vote", html)
+        # a second phone adds a second vote
+        other = self.client_class()
+        other.post(reverse("exhibit:cast_vote", args=[self.b.pk]))
+        self.assertEqual(Vote.objects.filter(nominee=self.b).count(), 2)
+
+    def test_cannot_vote_for_pending_nominee(self):
+        from .models import Nominee, Vote
+        self.open_voting()
+        self.a.status = Nominee.PENDING
+        self.a.save()
+        r = self.client.post(reverse("exhibit:cast_vote", args=[self.a.pk]))
+        self.assertEqual(r.status_code, 404)
+        self.assertEqual(Vote.objects.count(), 0)
+
+    def test_board_hides_counts_when_turned_off(self):
+        self.contest.show_counts = False
+        self.contest.save()
+        html = self.client.get(reverse("exhibit:vote_board")).content.decode()
+        self.assertIn("Selam", html)
+        self.assertNotIn('class="count"', html)
