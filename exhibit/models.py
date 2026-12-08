@@ -219,3 +219,59 @@ class MediaItem(models.Model):
         if self.license:
             parts.append(self.license)
         return ", ".join(parts)
+
+
+class Contest(models.Model):
+    """One row the coordinators edit in the admin to run the best-outfit vote."""
+
+    title = models.CharField(max_length=120, default="Best outfit")
+    intro = models.TextField(blank=True, default="Vote for the attendee whose outfit best celebrates an Ethiopian culture.")
+    nominations_open = models.BooleanField(default=True)
+    voting_open = models.BooleanField(default=False)
+    show_counts = models.BooleanField(default=True, help_text="Show live vote counts to everyone")
+
+    class Meta:
+        verbose_name = "Outfit contest settings"
+        verbose_name_plural = "Outfit contest settings"
+
+    def __str__(self):
+        return self.title
+
+    @classmethod
+    def current(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+
+class Nominee(models.Model):
+    PENDING, APPROVED, REJECTED = "pending", "approved", "rejected"
+    STATUSES = [(PENDING, "Pending"), (APPROVED, "Approved"), (REJECTED, "Rejected")]
+
+    name = models.CharField(max_length=120, help_text="As it should appear")
+    photo = models.ImageField(upload_to="nominees/")
+    outfit = models.CharField(max_length=200, blank=True, help_text="What they are wearing, for example Gurage dress")
+    culture = models.ForeignKey(Culture, on_delete=models.SET_NULL, null=True, blank=True, related_name="nominees")
+    nominated_by = models.CharField(max_length=120, blank=True)
+    contact = models.CharField(max_length=150, blank=True, help_text="Never shown publicly")
+    consent = models.BooleanField(default=False, help_text="The nominee agreed to be photographed and shown")
+    status = models.CharField(max_length=10, choices=STATUSES, default=PENDING)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return self.name
+
+
+class Vote(models.Model):
+    """One vote per phone. The token lives in a cookie; voting again moves the vote."""
+
+    nominee = models.ForeignKey(Nominee, on_delete=models.CASCADE, related_name="votes")
+    voter = models.CharField(max_length=64, unique=True)
+    ip = models.GenericIPAddressField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.voter[:8]} for {self.nominee}"
