@@ -6,7 +6,7 @@
   <meta http-equiv="refresh" content="10">
   <title>{{ contest.title }}, live</title>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'exhibit/site.css' %}">
+  <link rel="stylesheet" href="{% static 'exhibit/site.css' %}?v={{ asset_version }}">
 </head>
 <body class="board-page">
   <header class="board-head">
