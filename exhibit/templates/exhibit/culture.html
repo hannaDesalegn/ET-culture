@@ -37,7 +37,7 @@
         {% if culture.branch %}<div><dt>Language branch</dt><dd>{{ culture.branch.name }}, {{ culture.branch.family.name }}</dd></div>{% endif %}
         {% if culture.self_name and culture.self_name != culture.name %}<div><dt>Census name</dt><dd>{{ culture.name }}</dd></div>{% endif %}
       </dl>
-      <a class="btn" href="{% url 'exhibit:quiz' %}">Test yourself</a>
+      {% if show_quiz %}<a class="btn" href="{% url 'exhibit:quiz' %}">Test yourself</a>{% endif %}
     </aside>
   </div>
 

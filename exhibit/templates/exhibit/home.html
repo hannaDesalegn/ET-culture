@@ -6,7 +6,7 @@
     <p>More than 80 peoples live in Ethiopia, each with its own language and traditions. Start with the cultures told in depth below, then explore every people on the national list by the language family they belong to.</p>
     <div class="actions">
       <a class="btn" href="#featured">Explore the cultures</a>
-      <a class="btn quiet" href="{% url 'exhibit:quiz' %}">Take the quiz</a>
+      {% if show_quiz %}<a class="btn quiet" href="{% url 'exhibit:quiz' %}">Take the quiz</a>{% endif %}
     </div>
   </div>
   {% if hero %}
@@ -85,7 +85,7 @@
   {% if unclassified_count %}<p class="note">{{ unclassified_count }} more peoples on the census list are left out of this view until their language grouping is confirmed.</p>{% endif %}
 </section>
 
-{% if quiz_count %}
+{% if show_quiz and quiz_count %}
 <section class="band reveal">
   <div>
     <h2>How well do you know them?</h2>

@@ -18,7 +18,7 @@
         {% with name=request.resolver_match.url_name %}
         <a href="{% url 'exhibit:home' %}" {% if name == 'home' or name == 'culture' %}aria-current="page"{% endif %}>Cultures</a>
         <a href="{% url 'exhibit:gallery' %}" {% if name == 'gallery' %}aria-current="page"{% endif %}>Gallery</a>
-        <a href="{% url 'exhibit:quiz' %}" {% if name == 'quiz' %}aria-current="page"{% endif %}>Quiz</a>
+        {% if show_quiz %}<a href="{% url 'exhibit:quiz' %}" {% if name == 'quiz' %}aria-current="page"{% endif %}>Quiz</a>{% endif %}
         <a href="{% url 'exhibit:slideshow' %}">Slideshow</a>
         <a class="submit" href="{% url 'exhibit:submit' %}">Submit work</a>
         {% endwith %}
