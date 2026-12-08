@@ -379,3 +379,6 @@ details.branch-col > summary h3 { position: relative; }
   .story h2 { font-size: 21px; }
   .sources { font-size: 14px; }
 }
+.branch-col > p.sub { min-height: 0; margin: 22px 0 8px; }
+.people-search input::-webkit-search-cancel-button { filter: grayscale(1) opacity(.6); cursor: pointer; }
+.people-search input:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
