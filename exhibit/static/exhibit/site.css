@@ -449,3 +449,7 @@ details.branch-col > summary h3 { position: relative; }
   .heart svg { width: 24px; height: 24px; }
   .heart { font-size: 14px; padding: 4px 2px; }
 }
+.board-head { align-items: center; }
+.board-scan { display: flex; align-items: center; gap: 20px; text-align: right; }
+.board-scan p { font-size: 22px; color: var(--ink-soft); line-height: 1.4; }
+.board-scan img { width: 150px; height: 150px; border-radius: 12px; background: #fff; padding: 8px; }
