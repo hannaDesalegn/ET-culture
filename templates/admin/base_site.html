@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Culture by Art{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="icon" type="image/svg+xml" href="{% static 'exhibit/mark.svg' %}">
+<style>
+  :root, html[data-theme="light"] {
+    --primary: #2f6457;
+    --secondary: #2f6457;
+    --accent: #d6e1c7;
+    --primary-fg: #f6f5f1;
+    --header-bg: #2f6457;
+    --header-color: #f6f5f1;
+    --header-branding-color: #f6f5f1;
+    --header-link-color: #f6f5f1;
+    --breadcrumbs-bg: #3b7466;
+    --breadcrumbs-link-fg: #f6f5f1;
+    --link-fg: #2f6457;
+    --link-hover-color: #403b33;
+    --link-selected-fg: #2f6457;
+    --button-bg: #2f6457;
+    --button-hover-bg: #244e44;
+    --default-button-bg: #2f6457;
+    --default-button-hover-bg: #244e44;
+    --selected-row: #eef3e6;
+  }
+  #site-name a { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+  #site-name img { width: 28px; height: 28px; }
+</style>
+{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'exhibit/mark.svg' %}" alt="">Culture by Art</a></div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+{% block nav-global %}{% endblock %}
