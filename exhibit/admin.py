@@ -37,12 +37,26 @@ class MediaItemAdmin(admin.ModelAdmin):
 
 @admin.register(Contest)
 class ContestAdmin(admin.ModelAdmin):
-    list_display = ["title", "nominations_open", "voting_open", "show_counts"]
-    list_editable = ["nominations_open", "voting_open", "show_counts"]
-    list_display_links = ["title"]
+    """There is only one contest, so skip the list and open its form (easy on a phone)."""
+
+    fields = ["voting_open", "nominations_open", "show_counts", "title", "intro"]
 
     def has_add_permission(self, request):
-        return not Contest.objects.exists()
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        from django.shortcuts import redirect
+        return redirect("admin:exhibit_contest_change", Contest.current().pk)
+
+    def response_change(self, request, obj):
+        from django.contrib import messages
+        from django.shortcuts import redirect
+        state = "open" if obj.voting_open else "closed"
+        messages.success(request, f"Saved. Voting is now {state}.")
+        return redirect("admin:exhibit_contest_change", obj.pk)
 
 
 @admin.action(description="Approve selected nominees")

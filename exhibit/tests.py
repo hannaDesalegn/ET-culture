@@ -316,7 +316,7 @@ class CoordinatorAdminTests(TestCase):
         self.assertEqual(c.get("/admin/exhibit/nominee/").status_code, 200)
         self.assertEqual(c.get("/admin/auth/user/").status_code, 403)
         contest = Contest.current()
-        r = c.post(f"/admin/exhibit/contest/{contest.pk}/change/", {
+        r = c.post(f"/admin/exhibit/contest/{contest.pk}/change/", {  # redirects back to the form
             "title": contest.title, "intro": contest.intro,
             "nominations_open": "on", "voting_open": "on", "show_counts": "on",
         })

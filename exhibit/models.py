@@ -226,8 +226,8 @@ class Contest(models.Model):
 
     title = models.CharField(max_length=120, default="Best Cultural Outfit")
     intro = models.TextField(blank=True, default="Celebrating the attendee whose outfit best honours an Ethiopian culture. Tap the heart on your favourite.")
-    nominations_open = models.BooleanField(default=True)
-    voting_open = models.BooleanField(default=False)
+    nominations_open = models.BooleanField(default=True, help_text="People can send nominations")
+    voting_open = models.BooleanField(default=False, help_text="People can tap hearts. Turn on when the contest starts, off when it ends")
     show_counts = models.BooleanField(default=True, help_text="Show live vote counts to everyone")
 
     class Meta:
