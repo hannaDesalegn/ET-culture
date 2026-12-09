@@ -12,10 +12,7 @@
 <body class="board-page">
   <header class="board-head">
     <h1>{{ contest.title }}</h1>
-    <div class="board-scan">
-      <p>Scan to vote<br><strong>{{ request.get_host }}/vote</strong></p>
-      <img src="{% static 'exhibit/qr-vote.svg' %}" width="150" height="150" alt="QR code for the vote page">
-    </div>
+    <p>Vote on your phone at <strong>{{ request.get_host }}</strong></p>
   </header>
   {% if nominees %}
   <ol class="board-list">
