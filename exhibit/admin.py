@@ -8,6 +8,21 @@ from django.utils.html import format_html
 
 from .models import Contest, MediaItem, Nominee
 
+from django.urls import reverse
+
+
+class EditDeleteLinks:
+    """Plain Edit and Delete links on every row, so nobody has to find the Action menu."""
+
+    @admin.display(description="")
+    def row_links(self, obj):
+        meta = obj._meta
+        edit = reverse(f"admin:{meta.app_label}_{meta.model_name}_change", args=[obj.pk])
+        delete = reverse(f"admin:{meta.app_label}_{meta.model_name}_delete", args=[obj.pk])
+        return format_html('<a href="{}">Edit</a> <a href="{}" style="color:#8e2c3a;margin-left:12px">Delete</a>', edit, delete)
+
+
+
 
 @admin.action(description="Approve selected")
 def approve(modeladmin, request, queryset):
@@ -20,9 +35,10 @@ def reject(modeladmin, request, queryset):
 
 
 @admin.register(MediaItem)
-class MediaItemAdmin(admin.ModelAdmin):
-    list_display = ["preview", "title", "artist", "culture", "kind", "license", "status", "created_at"]
-    list_filter = ["status", "kind", "culture__branch", "is_own_work"]
+class MediaItemAdmin(EditDeleteLinks, admin.ModelAdmin):
+    list_display = ["preview", "title", "artist", "status", "row_links"]
+    list_display_links = ["preview", "title"]
+    list_filter = ["status", "kind"]
     list_editable = ["status"]
     search_fields = ["title", "artist", "description"]
     filter_horizontal = ["themes"]
@@ -70,9 +86,18 @@ def reject_nominees(modeladmin, request, queryset):
 
 
 @admin.register(Nominee)
-class NomineeAdmin(admin.ModelAdmin):
-    list_display = ["preview", "name", "outfit", "culture", "consent", "status", "votes_count", "created_at"]
-    list_filter = ["status", "consent"]
+class NomineeAdmin(EditDeleteLinks, admin.ModelAdmin):
+    list_display = ["preview", "name", "status", "votes_count", "row_links"]
+    list_display_links = ["preview", "name"]
+    fields = ["photo_large", "name", "photo", "outfit", "culture", "status", "consent", "nominated_by", "contact"]
+    readonly_fields = ["photo_large"]
+
+    @admin.display(description="Current photo")
+    def photo_large(self, obj):
+        if obj and obj.photo:
+            return format_html('<img src="{}" style="max-height:260px;border-radius:8px">', obj.photo.url)
+        return "No photo yet"
+    list_filter = ["status"]
     list_editable = ["status"]
     search_fields = ["name", "outfit", "nominated_by"]
     actions = [approve_nominees, reject_nominees]
@@ -94,6 +119,7 @@ class NomineeAdmin(admin.ModelAdmin):
 # Coordinators only need the contest, nominees, submissions and user logins.
 # Cultures, families, branches and themes come from code (seed_cultures).
 admin.site.unregister(Group)
+admin.site.enable_nav_sidebar = False  # the home page already lists the three sections
 
 
 # Coordinators -------------------------------------------------------------

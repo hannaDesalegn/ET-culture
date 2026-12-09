@@ -331,3 +331,19 @@ class CoordinatorAdminTests(TestCase):
         hiwot.refresh_from_db()
         self.assertFalse(hiwot.is_staff)
         self.assertFalse(hiwot.groups.exists())
+
+
+@override_settings(MEDIA_ROOT=TMP_MEDIA)
+class AdminRowLinksTests(TestCase):
+    def test_nominee_rows_have_edit_and_delete(self):
+        from django.contrib.auth.models import User
+        from .models import Nominee
+        self.client.force_login(User.objects.create_superuser("o", "o@example.com", "pw-123-abc"))
+        n = Nominee.objects.create(name="@selam.t", photo=png("a.png"), consent=True)
+        html = self.client.get("/admin/exhibit/nominee/").content.decode()
+        self.assertIn(f'href="/admin/exhibit/nominee/{n.pk}/change/">Edit</a>', html)
+        self.assertIn(f'href="/admin/exhibit/nominee/{n.pk}/delete/"', html)
+        self.assertIn(">@selam.t</a>", html)
+        r = self.client.post(f"/admin/exhibit/nominee/{n.pk}/delete/", {"post": "yes"})
+        self.assertEqual(r.status_code, 302)
+        self.assertFalse(Nominee.objects.exists())

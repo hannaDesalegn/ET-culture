@@ -26,6 +26,14 @@
   }
   #site-name a { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
   #site-name img { width: 28px; height: 28px; }
+  @media (max-width: 767px) {
+    #result_list th, #result_list td { padding: 8px 5px; }
+    #result_list .field-preview img { height: 40px !important; }
+    #result_list .field-status select { max-width: 104px; }
+    #result_list .column-votes_count, #result_list .field-votes_count { display: none; }
+    #result_list .field-name { word-break: break-word; }
+    #result_list .field-row_links a { display: block; padding: 3px 0; margin-left: 0 !important; }
+  }
 </style>
 {% endblock %}
 {% block branding %}
