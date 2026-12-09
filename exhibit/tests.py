@@ -283,3 +283,51 @@ class OutfitVoteTests(TestCase):
         html = self.client.get(reverse("exhibit:vote_board")).content.decode()
         self.assertIn("Selam", html)
         self.assertNotIn('class="count"', html)
+
+
+class CoordinatorAdminTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.owner = User.objects.create_superuser("owner", "o@example.com", "pw-owner-123")
+        self.client.force_login(self.owner)
+
+    def add_coordinator(self, name="hiwot"):
+        return self.client.post("/admin/auth/user/add/", {
+            "username": name, "password1": "Strong-pass-4821", "password2": "Strong-pass-4821",
+            "coordinator": "on", "usable_password": "true",
+        })
+
+    def test_add_user_form_is_simple(self):
+        html = self.client.get("/admin/auth/user/add/").content.decode()
+        self.assertIn('name="coordinator"', html)
+        self.assertNotIn("user_permissions", html)
+        self.assertNotIn('name="groups"', html)
+
+    def test_coordinator_can_run_contest_but_not_users(self):
+        from django.contrib.auth.models import User
+        from .models import Contest
+        self.add_coordinator()
+        hiwot = User.objects.get(username="hiwot")
+        self.assertTrue(hiwot.is_staff)
+        self.assertFalse(hiwot.is_superuser)
+        c = self.client_class()
+        c.force_login(hiwot)
+        self.assertEqual(c.get("/admin/").status_code, 200)
+        self.assertEqual(c.get("/admin/exhibit/nominee/").status_code, 200)
+        self.assertEqual(c.get("/admin/auth/user/").status_code, 403)
+        contest = Contest.current()
+        r = c.post(f"/admin/exhibit/contest/{contest.pk}/change/", {
+            "title": contest.title, "intro": contest.intro,
+            "nominations_open": "on", "voting_open": "on", "show_counts": "on",
+        })
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(Contest.current().voting_open)
+
+    def test_unticking_removes_access(self):
+        from django.contrib.auth.models import User
+        self.add_coordinator()
+        hiwot = User.objects.get(username="hiwot")
+        self.client.post(f"/admin/auth/user/{hiwot.pk}/change/", {"username": "hiwot", "is_active": "on"})
+        hiwot.refresh_from_db()
+        self.assertFalse(hiwot.is_staff)
+        self.assertFalse(hiwot.groups.exists())

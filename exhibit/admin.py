@@ -1,9 +1,10 @@
+from django import forms
 from django.contrib import admin
-from django.utils.html import format_html
-
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.forms import UserChangeForm, UserCreationForm
+from django.contrib.auth.models import Group, Permission, User
 from django.db.models import Count
-
-from django.contrib.auth.models import Group
+from django.utils.html import format_html
 
 from .models import Contest, MediaItem, Nominee
 
@@ -79,3 +80,69 @@ class NomineeAdmin(admin.ModelAdmin):
 # Coordinators only need the contest, nominees, submissions and user logins.
 # Cultures, families, branches and themes come from code (seed_cultures).
 admin.site.unregister(Group)
+
+
+# Coordinators -------------------------------------------------------------
+# One checkbox instead of Django's long permission list. Coordinators can run
+# the contest and approve nominees and art; only superusers manage users.
+
+COORDINATORS = "Coordinators"
+COORDINATOR_PERMS = [
+    "view_contest", "change_contest",
+    "view_nominee", "change_nominee", "delete_nominee",
+    "view_mediaitem", "change_mediaitem", "delete_mediaitem",
+]
+
+
+def coordinator_group():
+    group, _ = Group.objects.get_or_create(name=COORDINATORS)
+    group.permissions.set(Permission.objects.filter(
+        content_type__app_label="exhibit", codename__in=COORDINATOR_PERMS))
+    return group
+
+
+COORDINATOR_HELP = "Can open and close voting and approve nominees and art. Cannot add users."
+
+
+class CoordinatorCreationForm(UserCreationForm):
+    coordinator = forms.BooleanField(required=False, initial=True, help_text=COORDINATOR_HELP)
+
+
+class CoordinatorChangeForm(UserChangeForm):
+    coordinator = forms.BooleanField(required=False, help_text=COORDINATOR_HELP)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields["coordinator"].initial = self.instance.groups.filter(name=COORDINATORS).exists()
+
+
+admin.site.unregister(User)
+
+
+@admin.register(User)
+class CoordinatorAdmin(UserAdmin):
+    add_form = CoordinatorCreationForm
+    form = CoordinatorChangeForm
+    add_fieldsets = ((None, {"fields": ("username", "password1", "password2", "coordinator")}),)
+    fieldsets = ((None, {"fields": ("username", "password", "coordinator", "is_active")}),)
+    list_display = ["username", "role", "is_active", "last_login"]
+    list_filter = []
+    filter_horizontal = []
+
+    @admin.display(description="Role")
+    def role(self, obj):
+        if obj.is_superuser:
+            return "Owner"
+        return "Coordinator" if obj.groups.filter(name=COORDINATORS).exists() else "No access"
+
+    def save_model(self, request, obj, form, change):
+        is_coord = form.cleaned_data.get("coordinator")
+        if not obj.is_superuser:
+            obj.is_staff = bool(is_coord)
+        super().save_model(request, obj, form, change)
+        group = coordinator_group()
+        if is_coord:
+            obj.groups.add(group)
+        else:
+            obj.groups.remove(group)
